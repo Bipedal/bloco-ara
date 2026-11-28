@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $s := site.Data.site }}
+{{- $s := hugo.Data.site }}
 <section class="hero">
   {{- with .Params.hero_image }}
   <img class="hero-image" src="{{ . | relURL }}" alt="">

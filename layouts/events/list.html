@@ -4,7 +4,7 @@
   {{ partial "upcoming.html" (dict "limit" 0) }}
 
   {{- /* Optional: set "Google Calendar ID" in Site info to show a calendar too. */}}
-  {{- with site.Data.site.google_calendar_id }}
+  {{- with hugo.Data.site.google_calendar_id }}
   <section class="calendar">
     <h2>Calendar</h2>
     <iframe

@@ -1,5 +1,5 @@
 <header class="site-header">
-  <a class="site-name" href="{{ "/" | relURL }}">{{ site.Data.site.name | default site.Title }}</a>
+  <a class="site-name" href="{{ "/" | relURL }}">{{ hugo.Data.site.name | default site.Title }}</a>
   <nav>
     <a href="{{ "/" | relURL }}">Home</a>
     <a href="{{ "/events/" | relURL }}">What's on</a>

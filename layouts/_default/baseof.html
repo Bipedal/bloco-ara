@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{- $name := site.Data.site.name | default site.Title }}
+  {{- $name := hugo.Data.site.name | default site.Title }}
   <title>{{ if .IsHome }}{{ $name }}{{ else }}{{ .Title }} · {{ $name }}{{ end }}</title>
-  {{- with site.Data.site.tagline }}
+  {{- with hugo.Data.site.tagline }}
   <meta name="description" content="{{ . }}">
   {{- end }}
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
