@@ -1,6 +1,524 @@
 {
- "events": [],
- "months": [],
- "subscribe_google": "",
- "subscribe_ics": ""
+ "events": [
+  {
+   "title": "Test Date",
+   "kind": "event",
+   "date": "2026-12-02",
+   "day": "Wed",
+   "daynum": 2,
+   "month_short": "Dec",
+   "time": "14:00",
+   "end_time": "18:00",
+   "location": "Creative Places Tipperary Town, Bridge St, Town Lot, Tipperary, E34 XY99, Ireland",
+   "description": ""
+  }
+ ],
+ "months": [
+  {
+   "label": "November 2026",
+   "weeks": [
+    [
+     {
+      "date": "2026-10-26",
+      "num": 26,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-10-27",
+      "num": 27,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-10-28",
+      "num": 28,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-10-29",
+      "num": 29,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-10-30",
+      "num": 30,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-10-31",
+      "num": 31,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-11-01",
+      "num": 1,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-11-02",
+      "num": 2,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-03",
+      "num": 3,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-04",
+      "num": 4,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-05",
+      "num": 5,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-06",
+      "num": 6,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-07",
+      "num": 7,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-08",
+      "num": 8,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-11-09",
+      "num": 9,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-10",
+      "num": 10,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-11",
+      "num": 11,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-12",
+      "num": 12,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-13",
+      "num": 13,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-14",
+      "num": 14,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-15",
+      "num": 15,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-11-16",
+      "num": 16,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-17",
+      "num": 17,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-18",
+      "num": 18,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-19",
+      "num": 19,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-20",
+      "num": 20,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-21",
+      "num": 21,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-22",
+      "num": 22,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-11-23",
+      "num": 23,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-24",
+      "num": 24,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-25",
+      "num": 25,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-26",
+      "num": 26,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-27",
+      "num": 27,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-28",
+      "num": 28,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-11-29",
+      "num": 29,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-11-30",
+      "num": 30,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-01",
+      "num": 1,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-12-02",
+      "num": 2,
+      "in_month": false,
+      "events": [
+       {
+        "title": "Test Date",
+        "kind": "event"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-03",
+      "num": 3,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-12-04",
+      "num": 4,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-12-05",
+      "num": 5,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-12-06",
+      "num": 6,
+      "in_month": false,
+      "events": []
+     }
+    ]
+   ]
+  },
+  {
+   "label": "December 2026",
+   "weeks": [
+    [
+     {
+      "date": "2026-11-30",
+      "num": 30,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2026-12-01",
+      "num": 1,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-02",
+      "num": 2,
+      "in_month": true,
+      "events": [
+       {
+        "title": "Test Date",
+        "kind": "event"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-03",
+      "num": 3,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-04",
+      "num": 4,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-05",
+      "num": 5,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-06",
+      "num": 6,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-12-07",
+      "num": 7,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-08",
+      "num": 8,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-09",
+      "num": 9,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-10",
+      "num": 10,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-11",
+      "num": 11,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-12",
+      "num": 12,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-13",
+      "num": 13,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-12-14",
+      "num": 14,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-15",
+      "num": 15,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-16",
+      "num": 16,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-17",
+      "num": 17,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-18",
+      "num": 18,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-19",
+      "num": 19,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-20",
+      "num": 20,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-12-21",
+      "num": 21,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-22",
+      "num": 22,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-23",
+      "num": 23,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-24",
+      "num": 24,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-25",
+      "num": 25,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-26",
+      "num": 26,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-27",
+      "num": 27,
+      "in_month": true,
+      "events": []
+     }
+    ],
+    [
+     {
+      "date": "2026-12-28",
+      "num": 28,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-29",
+      "num": 29,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-30",
+      "num": 30,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2026-12-31",
+      "num": 31,
+      "in_month": true,
+      "events": []
+     },
+     {
+      "date": "2027-01-01",
+      "num": 1,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2027-01-02",
+      "num": 2,
+      "in_month": false,
+      "events": []
+     },
+     {
+      "date": "2027-01-03",
+      "num": 3,
+      "in_month": false,
+      "events": []
+     }
+    ]
+   ]
+  }
+ ],
+ "subscribe_google": "https://calendar.google.com/calendar/u/0?cid=YzQxZTM2YjExNzVhNWQyMDBiN2UxMTlhNGExYzNlMzUzNWVlYmE4M2I0YWY4Y2EyNmM5ZGI5ZmZiOWEwNzZiZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t",
+ "subscribe_ics": "webcal://calendar.google.com/calendar/ical/c41e36b1175a5d200b7e119a4a1c3e3535eeba83b4af8ca26c9db9ffb9a076be%40group.calendar.google.com/public/basic.ics"
 }
