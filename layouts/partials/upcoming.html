@@ -1,0 +1,30 @@
+{{- /* Upcoming events, soonest first. Pass (dict "limit" N) to cap the list; 0 = all. */ -}}
+{{- $limit := .limit | default 0 -}}
+{{- $cutoff := now.Add (time.ParseDuration "-12h") -}}
+{{- $events := slice -}}
+{{- range sort (where site.RegularPages "Section" "events") "Date" "asc" -}}
+  {{- if .Date.After $cutoff -}}
+    {{- $events = $events | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt $limit 0 -}}
+  {{- $events = first $limit $events -}}
+{{- end -}}
+{{- with $events }}
+<ul class="events">
+  {{- range . }}
+  <li class="event">
+    <time datetime="{{ .Date.Format "2006-01-02T15:04" }}">
+      <span class="event-day">{{ .Date.Format "Mon 2 Jan" }}</span>
+      <span class="event-time">{{ .Date.Format "15:04" }}</span>
+    </time>
+    <div>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Params.location }}<span class="event-where">{{ . }}</span>{{ end }}
+    </div>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+<p>No upcoming events yet.</p>
+{{- end }}

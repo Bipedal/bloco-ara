@@ -1,0 +1,16 @@
+baseURL = "https://drum.framedrag.ie/"
+title = "Bloco Ara"
+timeZone = "Europe/Dublin"
+
+# Events are dated in the future, and Hugo hides future-dated pages by default.
+buildFuture = true
+
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[permalinks]
+  pages = "/:slug/"
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"

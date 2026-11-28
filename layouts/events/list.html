@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="page">
+  <h1>What's on</h1>
+  {{ partial "upcoming.html" (dict "limit" 0) }}
+
+  {{- /* Optional: set "Google Calendar ID" in Site info to show a calendar too. */}}
+  {{- with site.Data.site.google_calendar_id }}
+  <section class="calendar">
+    <h2>Calendar</h2>
+    <iframe
+      src="https://calendar.google.com/calendar/embed?src={{ . }}&ctz=Europe%2FDublin&mode=AGENDA&showTitle=0&showPrint=0&showCalendars=0&showTabs=0&showTz=0"
+      title="Calendar" loading="lazy"></iframe>
+    <p><a href="https://calendar.google.com/calendar/ical/{{ . }}/public/basic.ics">Add this calendar to your phone</a></p>
+  </section>
+  {{- end }}
+</article>
+{{ end }}

@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $s := site.Data.site }}
+<section class="hero">
+  {{- with .Params.hero_image }}
+  <img class="hero-image" src="{{ . | relURL }}" alt="">
+  {{- end }}
+  <h1>{{ $s.name | default site.Title }}</h1>
+  {{- with $s.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+</section>
+
+<section class="intro">
+  {{ .Content }}
+</section>
+
+{{- with $s.rehearsals }}
+<section class="rehearsals">
+  <h2>Come and play</h2>
+  <dl>
+    {{- with .when }}<dt>When</dt><dd>{{ . }}</dd>{{ end }}
+    {{- with .where }}<dt>Where</dt><dd>{{ . }}{{ with $s.rehearsals.map_link }} · <a href="{{ . }}">Map</a>{{ end }}</dd>{{ end }}
+  </dl>
+  {{- with .notes }}<p>{{ . }}</p>{{ end }}
+</section>
+{{- end }}
+
+<section class="upcoming">
+  <h2>What's on</h2>
+  {{ partial "upcoming.html" (dict "limit" 3) }}
+  <p><a href="{{ "/events/" | relURL }}">All events</a></p>
+</section>
+
+{{ partial "contact.html" . }}
+{{ end }}

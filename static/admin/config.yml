@@ -1,0 +1,78 @@
+# Sveltia CMS configuration: this decides what you see at /admin.
+backend:
+  name: github
+  repo: Bipedal/bloco-ara
+  branch: main
+  # When other people need to log in, deploy the sveltia-cms-auth Cloudflare
+  # Worker and put its URL here:
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+site_url: https://drum.framedrag.ie
+display_url: https://drum.framedrag.ie
+
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: settings
+    label: Site info
+    files:
+      - name: site
+        label: Group info & contact
+        file: data/site.yaml
+        fields:
+          - { name: name, label: Group name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - name: rehearsals
+            label: Rehearsals
+            widget: object
+            fields:
+              - { name: when, label: When, widget: string, hint: "e.g. Tuesdays, 7–9pm" }
+              - { name: where, label: Where, widget: string }
+              - { name: map_link, label: Map link, widget: string, required: false, hint: "Paste a Google Maps link" }
+              - { name: notes, label: Notes, widget: text, required: false }
+          - name: contact
+            label: Contact
+            widget: object
+            hint: Leave any of these empty to hide them.
+            fields:
+              - { name: email, label: Email, widget: string, required: false }
+              - { name: whatsapp, label: WhatsApp link, widget: string, required: false, hint: "e.g. a WhatsApp group invite link" }
+              - { name: instagram, label: Instagram link, widget: string, required: false }
+              - { name: facebook, label: Facebook link, widget: string, required: false }
+          - name: google_calendar_id
+            label: Google Calendar ID (optional)
+            widget: string
+            required: false
+            hint: Shows a Google Calendar on the What's on page. The calendar must be public.
+      - name: home
+        label: Home page
+        file: content/_index.md
+        fields:
+          - { name: title, label: Page title, widget: string, default: Home }
+          - { name: hero_image, label: Main photo, widget: image, required: false }
+          - { name: body, label: Intro text, widget: markdown }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: content/events
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Starts, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss" }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: body, label: Details, widget: markdown, required: false }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: content/pages
+    create: true
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: weight, label: Menu order, widget: number, value_type: int, required: false, hint: Lower numbers appear first in the menu. }
+      - { name: body, label: Content, widget: markdown }

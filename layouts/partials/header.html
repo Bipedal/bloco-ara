@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="site-name" href="{{ "/" | relURL }}">{{ site.Data.site.name | default site.Title }}</a>
+  <nav>
+    <a href="{{ "/" | relURL }}">Home</a>
+    <a href="{{ "/events/" | relURL }}">What's on</a>
+    {{- range (where site.RegularPages "Section" "pages").ByWeight }}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end }}
+  </nav>
+</header>

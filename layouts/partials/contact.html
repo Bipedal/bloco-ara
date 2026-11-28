@@ -1,0 +1,13 @@
+{{- with site.Data.site.contact }}
+{{- if or .email .instagram .facebook .whatsapp }}
+<section class="contact">
+  <h2>Contact</h2>
+  <ul>
+    {{- with .email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+    {{- with .whatsapp }}<li><a href="{{ . }}">WhatsApp</a></li>{{ end }}
+    {{- with .instagram }}<li><a href="{{ . }}">Instagram</a></li>{{ end }}
+    {{- with .facebook }}<li><a href="{{ . }}">Facebook</a></li>{{ end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
