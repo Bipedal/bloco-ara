@@ -1,0 +1,101 @@
+{{ define "main" }}
+{{- $cal := hugo.Data.events }}
+{{- $today := now.Format "2006-01-02" }}
+{{- $upcoming := slice }}
+{{- range $cal.events }}{{ if ge .date $today }}{{ $upcoming = $upcoming | append . }}{{ end }}{{ end }}
+<div class="wrap section">
+  <div class="cal-top">
+    <h1 class="display h page-title">{{ .Title }}</h1>
+    {{- with $cal.subscribe_google }}
+    <div class="cal-subscribe">
+      <a class="btn btn-gold" href="{{ . }}">Add to your calendar</a>
+      {{- with $cal.subscribe_ics }}<a class="alt" href="{{ . | safeURL }}">Using Apple or Outlook? Subscribe here</a>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+
+  <div class="view-toggle" role="group" aria-label="View">
+    <button type="button" data-view="list" aria-pressed="true">List</button>
+    <button type="button" data-view="month" aria-pressed="false">Month</button>
+  </div>
+
+  <div class="cal-layout" data-view="list">
+    <div class="cal-month">
+      {{- range $i, $m := $cal.months }}
+      <section class="month" aria-label="{{ $m.label }}">
+        <div class="month-head">
+          <h2 class="display h">{{ $m.label }}</h2>
+          <div class="month-nav">
+            <button type="button" class="round" data-step="-1" aria-label="Previous month">‹</button>
+            <button type="button" class="round" data-step="1" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="dows" aria-hidden="true">
+          {{- range slice "Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun" }}<div><span class="long">{{ . }}</span><span class="short">{{ substr . 0 1 }}</span></div>{{ end }}
+        </div>
+        <div class="grid">
+          {{- range $week := $m.weeks }}{{ range $d := $week }}
+          {{- $cls := slice "day" }}
+          {{- if not $d.in_month }}{{ $cls = $cls | append "out" }}{{ end }}
+          {{- if eq $d.date $today }}{{ $cls = $cls | append "today" }}{{ end }}
+          {{- with $d.events }}{{ $kinds := apply . "index" "." "kind" }}{{ if in $kinds "event" }}{{ $cls = $cls | append "has-event" }}{{ else }}{{ $cls = $cls | append "has-rehearsal" }}{{ end }}{{ end }}
+          <div class="{{ delimit $cls " " }}">
+            <span class="n">{{ $d.num }}</span>
+            {{- range $d.events }}<span class="chip {{ .kind }}">{{ .title }}</span>{{ end }}
+          </div>
+          {{- end }}{{ end }}
+        </div>
+      </section>
+      {{- end }}
+      {{- if $cal.months }}
+      <div class="legend">
+        <span><span class="key"></span>Performance</span>
+        <span><span class="key rehearsal"></span>Rehearsal</span>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="cal-list">
+      <h2 class="display h">Next up</h2>
+      {{- with $upcoming }}
+      <ul class="events">
+        {{- range . }}{{ partial "event.html" (dict "e" . "full" true) }}{{ end }}
+      </ul>
+      {{- else }}
+      <p class="empty">Nothing scheduled yet. Check back soon.</p>
+      {{- end }}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var layout = document.querySelector(".cal-layout");
+  document.querySelectorAll(".view-toggle button").forEach(function (b, _, all) {
+    b.addEventListener("click", function () {
+      layout.dataset.view = b.dataset.view;
+      all.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    });
+  });
+  var months = Array.prototype.slice.call(document.querySelectorAll(".month"));
+  var i = 0;
+  function show() {
+    months.forEach(function (m, k) {
+      m.hidden = k !== i;
+      m.querySelector('[data-step="-1"]').disabled = k === 0;
+      m.querySelector('[data-step="1"]').disabled = k === months.length - 1;
+    });
+  }
+  months.forEach(function (m) {
+    m.querySelectorAll("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        i = Math.max(0, Math.min(months.length - 1, i + Number(b.dataset.step)));
+        show();
+        months[i].querySelector('[data-step="' + b.dataset.step + '"]').focus();
+      });
+    });
+  });
+  if (months.length) show();
+})();
+</script>
+{{ end }}

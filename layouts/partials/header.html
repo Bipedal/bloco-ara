@@ -1,10 +1,13 @@
-<header class="site-header">
-  <a class="site-name" href="{{ "/" | relURL }}">{{ hugo.Data.site.name | default site.Title }}</a>
-  <nav>
-    <a href="{{ "/" | relURL }}">Home</a>
-    <a href="{{ "/events/" | relURL }}">What's on</a>
-    {{- range (where site.RegularPages "Section" "pages").ByWeight }}
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    {{- end }}
-  </nav>
+{{- $here := .RelPermalink -}}
+<header class="site-header chrome">
+  <div class="wrap">
+    <a class="site-name" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ hugo.Data.site.name | default site.Title }}</a>
+    <nav class="site-nav" aria-label="Main">
+      {{- range slice "/calendar" "/resources" }}
+      {{- with site.GetPage . }}
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $here }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{- end }}
+      {{- end }}
+    </nav>
+  </div>
 </header>

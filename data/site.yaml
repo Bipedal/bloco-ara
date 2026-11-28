@@ -4,10 +4,7 @@ rehearsals:
   when: "[Day], [time]"
   where: "[Venue]"
   map_link: ""
-  notes: No experience needed. We have drums you can use.
 contact:
   email: ""
-  instagram: ""
-  facebook: ""
   whatsapp: ""
-google_calendar_id: ""
+calendar_ics: "https://calendar.google.com/calendar/ical/c41e36b1175a5d200b7e119a4a1c3e3535eeba83b4af8ca26c9db9ffb9a076be%40group.calendar.google.com/public/basic.ics"

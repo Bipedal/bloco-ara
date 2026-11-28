@@ -1,3 +1,13 @@
-<footer class="site-footer">
-  <p>{{ hugo.Data.site.name | default site.Title }} · Tipperary Town · {{ now.Year }}</p>
+{{- $c := hugo.Data.site.contact -}}
+<footer class="site-footer chrome">
+  <div class="wrap">
+    <div class="footer-name">{{ hugo.Data.site.name | default site.Title }}</div>
+    {{- if and $c (or $c.email $c.whatsapp) }}
+    <div class="footer-links">
+      {{- with $c.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      {{- with $c.whatsapp }}<a href="{{ . }}">WhatsApp</a>{{ end }}
+    </div>
+    {{- end }}
+    <div class="footer-place">Tipperary Town</div>
+  </div>
 </footer>

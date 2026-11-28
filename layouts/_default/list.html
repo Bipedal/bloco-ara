@@ -1,11 +1,6 @@
 {{ define "main" }}
-<article class="page">
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  <ul>
-    {{- range .Pages.ByWeight }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-    {{- end }}
-  </ul>
+<article class="wrap section">
+  <h1 class="display h page-title">{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
 </article>
 {{ end }}

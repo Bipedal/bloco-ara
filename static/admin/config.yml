@@ -1,4 +1,5 @@
 # Sveltia CMS configuration: this decides what you see at /admin.
+# Events are not edited here: they come from the group's Google Calendar.
 backend:
   name: github
   repo: Bipedal/bloco-ara
@@ -18,61 +19,47 @@ collections:
     label: Site info
     files:
       - name: site
-        label: Group info & contact
+        label: Group info and contact
         file: data/site.yaml
         fields:
           - { name: name, label: Group name, widget: string }
-          - { name: tagline, label: Tagline, widget: string }
+          - { name: tagline, label: Short description, widget: string, hint: Shown in search results and link previews. }
           - name: rehearsals
             label: Rehearsals
             widget: object
+            hint: Shown on the home page. Leave When and Where empty to hide the line.
             fields:
-              - { name: when, label: When, widget: string, hint: "e.g. Tuesdays, 7–9pm" }
-              - { name: where, label: Where, widget: string }
-              - { name: map_link, label: Map link, widget: string, required: false, hint: "Paste a Google Maps link" }
-              - { name: notes, label: Notes, widget: text, required: false }
+              - { name: when, label: When, widget: string, required: false, hint: "e.g. Tuesdays, 7–9pm" }
+              - { name: where, label: Where, widget: string, required: false }
+              - { name: map_link, label: Map link, widget: string, required: false, hint: Paste a Google Maps link to make the venue clickable. }
           - name: contact
             label: Contact
             widget: object
-            hint: Leave any of these empty to hide them.
+            hint: Shown in the footer. Leave empty to hide.
             fields:
               - { name: email, label: Email, widget: string, required: false }
-              - { name: whatsapp, label: WhatsApp link, widget: string, required: false, hint: "e.g. a WhatsApp group invite link" }
-              - { name: instagram, label: Instagram link, widget: string, required: false }
-              - { name: facebook, label: Facebook link, widget: string, required: false }
-          - name: google_calendar_id
-            label: Google Calendar ID (optional)
+              - { name: whatsapp, label: WhatsApp link, widget: string, required: false }
+          - name: calendar_ics
+            label: Google Calendar public iCal address
             widget: string
-            required: false
-            hint: Shows a Google Calendar on the What's on page. The calendar must be public.
+            hint: Events on the site come from this calendar and update about once an hour.
+
+  - name: pages
+    label: Pages
+    files:
       - name: home
         label: Home page
         file: content/_index.md
         fields:
-          - { name: title, label: Page title, widget: string, default: Home }
+          - { name: title, label: Page title, widget: hidden, default: Home }
+          - { name: body, label: Intro text, widget: markdown, hint: One or two short sentences under the group name. }
           - { name: hero_image, label: Main photo, widget: image, required: false }
-          - { name: body, label: Intro text, widget: markdown }
-
-  - name: events
-    label: Events
-    label_singular: Event
-    folder: content/events
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    sortable_fields: [date, title]
-    fields:
-      - { name: title, label: Title, widget: string }
-      - { name: date, label: Starts, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss" }
-      - { name: location, label: Location, widget: string, required: false }
-      - { name: image, label: Image, widget: image, required: false }
-      - { name: body, label: Details, widget: markdown, required: false }
-
-  - name: pages
-    label: Pages
-    label_singular: Page
-    folder: content/pages
-    create: true
-    fields:
-      - { name: title, label: Title, widget: string }
-      - { name: weight, label: Menu order, widget: number, value_type: int, required: false, hint: Lower numbers appear first in the menu. }
-      - { name: body, label: Content, widget: markdown }
+          - { name: hero_alt, label: Photo description, widget: string, required: false, hint: What's in the photo, for people using screen readers. }
+      - name: resources
+        label: Resources
+        file: content/resources.md
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: layout, label: Layout, widget: hidden, default: resources }
+          - { name: intro, label: Intro, widget: text }
+          - { name: body, label: Coming soon list, widget: markdown, hint: Shown in the Coming soon box. Leave empty to hide the box. }

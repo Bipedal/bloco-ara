@@ -1,33 +1,42 @@
 {{ define "main" }}
 {{- $s := hugo.Data.site }}
-<section class="hero">
-  {{- with .Params.hero_image }}
-  <img class="hero-image" src="{{ . | relURL }}" alt="">
-  {{- end }}
-  <h1>{{ $s.name | default site.Title }}</h1>
-  {{- with $s.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+{{- $img := .Params.hero_image }}
+<section class="hero chrome{{ if $img }} has-image{{ end }}">
+  <div class="wrap">
+    <div>
+      <h1 class="display">{{ $s.name | default site.Title }}</h1>
+      <div class="hero-text">{{ .Content }}</div>
+      {{- with $s.rehearsals }}{{ if or .when .where }}
+      <p class="hero-meta">Rehearsals: {{ .when }}{{ with .where }} at {{ if $s.rehearsals.map_link }}<a href="{{ $s.rehearsals.map_link }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ end }}</p>
+      {{- end }}{{ end }}
+      {{- with site.GetPage "/calendar" }}
+      <a class="btn btn-gold" href="{{ .RelPermalink }}">See the calendar</a>
+      {{- end }}
+    </div>
+    {{- with $img }}
+    <div class="hero-media">
+      <img class="hero-image" src="{{ . | relURL }}" alt="{{ $.Params.hero_alt | default "" }}">
+    </div>
+    {{- end }}
+  </div>
 </section>
 
-<section class="intro">
-  {{ .Content }}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display h">Next up</h2>
+      {{- with site.GetPage "/calendar" }}<a href="{{ .RelPermalink }}">Full calendar</a>{{ end }}
+    </div>
+    {{- $today := now.Format "2006-01-02" }}
+    {{- $next := slice }}
+    {{- range hugo.Data.events.events }}{{ if ge .date $today }}{{ $next = $next | append . }}{{ end }}{{ end }}
+    {{- with first 3 $next }}
+    <ul class="events row">
+      {{- range . }}{{ partial "event.html" (dict "e" . "full" false) }}{{ end }}
+    </ul>
+    {{- else }}
+    <p class="empty">Nothing scheduled yet. Check back soon.</p>
+    {{- end }}
+  </div>
 </section>
-
-{{- with $s.rehearsals }}
-<section class="rehearsals">
-  <h2>Come and play</h2>
-  <dl>
-    {{- with .when }}<dt>When</dt><dd>{{ . }}</dd>{{ end }}
-    {{- with .where }}<dt>Where</dt><dd>{{ . }}{{ with $s.rehearsals.map_link }} · <a href="{{ . }}">Map</a>{{ end }}</dd>{{ end }}
-  </dl>
-  {{- with .notes }}<p>{{ . }}</p>{{ end }}
-</section>
-{{- end }}
-
-<section class="upcoming">
-  <h2>What's on</h2>
-  {{ partial "upcoming.html" (dict "limit" 3) }}
-  <p><a href="{{ "/events/" | relURL }}">All events</a></p>
-</section>
-
-{{ partial "contact.html" . }}
 {{ end }}

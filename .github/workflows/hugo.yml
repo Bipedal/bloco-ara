@@ -3,13 +3,13 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
-  # Rebuild every morning so past events drop off the "upcoming" lists.
+  # Every hour: pick up changes in the Google Calendar.
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -24,14 +24,48 @@ jobs:
       HUGO_VERSION: 0.165.0
       TZ: Europe/Dublin
     steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read Google Calendar
+        run: |
+          pip install --quiet icalendar recurring-ical-events pyyaml
+          python scripts/fetch_calendar.py
+
+      # Saving the event list when it changes keeps the repo active, so
+      # GitHub doesn't switch off the hourly schedule after 60 quiet days.
+      - name: Save calendar changes
+        run: |
+          git config user.name "Bipedal"
+          git config user.email "bipedal0@gmail.com"
+          git add data/events.json
+          if git diff --cached --quiet; then
+            echo "Calendar unchanged"
+          else
+            git commit -m "Update calendar"
+            git pull --rebase --quiet origin main && git push origin HEAD:main \
+              || echo "::warning::Couldn't push calendar update; the site still builds with it"
+          fi
+
+      - name: Download fonts
+        run: |
+          mkdir -p static/fonts
+          base=https://cdn.jsdelivr.net/fontsource/fonts
+          curl -fsSL -o static/fonts/anton-400.woff2   "$base/anton@latest/latin-400-normal.woff2"
+          curl -fsSL -o static/fonts/archivo-400.woff2 "$base/archivo@latest/latin-400-normal.woff2"
+          curl -fsSL -o static/fonts/archivo-500.woff2 "$base/archivo@latest/latin-500-normal.woff2"
+          curl -fsSL -o static/fonts/archivo-800.woff2 "$base/archivo@latest/latin-800-normal.woff2"
+
       - name: Install Hugo
         run: |
           wget -q -O "${{ runner.temp }}/hugo.deb" \
             "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           sudo dpkg -i "${{ runner.temp }}/hugo.deb"
-
-      - name: Checkout
-        uses: actions/checkout@v5
 
       - name: Configure Pages
         id: pages
