@@ -5,9 +5,8 @@
   <div class="wrap">
     <div>
       <h1 class="display">{{ $s.name | default site.Title }}</h1>
-      <div class="hero-text">{{ .Content }}</div>
-      {{- with site.GetPage "/calendar" }}
-      <a class="btn btn-gold" href="{{ .RelPermalink }}">See the calendar</a>
+      {{- with .Params.intro }}
+      <div class="hero-text">{{ . | markdownify }}</div>
       {{- end }}
     </div>
     {{- with $img }}
@@ -18,22 +17,11 @@
   </div>
 </section>
 
+{{- with .Content }}
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="display h">Next up</h2>
-      {{- with site.GetPage "/calendar" }}<a href="{{ .RelPermalink }}">Full calendar</a>{{ end }}
-    </div>
-    {{- $today := now.Format "2006-01-02" }}
-    {{- $next := slice }}
-    {{- range hugo.Data.events.events }}{{ if ge .date $today }}{{ $next = $next | append . }}{{ end }}{{ end }}
-    {{- with first 3 $next }}
-    <ul class="events row">
-      {{- range . }}{{ partial "event.html" (dict "e" . "full" false) }}{{ end }}
-    </ul>
-    {{- else }}
-    <p class="empty">Nothing scheduled yet. Check back soon.</p>
-    {{- end }}
+    <div class="prose">{{ . }}</div>
   </div>
 </section>
+{{- end }}
 {{ end }}
