@@ -1,9 +1,9 @@
 ---
 title: Resources
 layout: resources
-intro: Practice material for members, to help you learn the grooves between rehearsals.
+intro: Information and Resources coming soon (as of 2026-11-29).
 ---
 
-- Notes for each rhythm we play
-- Practice tracks to play along with
-- A guide to the hand signals
+- Practice tracks with selectable parts
+- Notation
+- Guides and tips
