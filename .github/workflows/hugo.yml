@@ -61,6 +61,13 @@ jobs:
           curl -fsSL -o static/fonts/archivo-500.woff2 "$base/archivo@latest/latin-500-normal.woff2"
           curl -fsSL -o static/fonts/archivo-800.woff2 "$base/archivo@latest/latin-800-normal.woff2"
 
+      - name: Reuse resized photos
+        uses: actions/cache@v4
+        with:
+          path: resources/_gen
+          key: hugo-images-${{ hashFiles('static/images/**', 'layouts/partials/photo.html', 'hugo.toml') }}
+          restore-keys: hugo-images-
+
       - name: Install Hugo
         run: |
           wget -q -O "${{ runner.temp }}/hugo.deb" \

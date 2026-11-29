@@ -47,11 +47,18 @@ collections:
           - { name: intro, label: Intro, widget: text, hint: One or two short sentences under the group name. }
           - { name: body, label: Main text, widget: markdown, required: false, hint: Anything you like, shown below the top section. Use headings, lists and links. Leave empty to hide. }
           - { name: hero_image, label: Main photo, widget: image, required: false }
+          - name: hero_style
+            label: Photo style
+            widget: select
+            default: inside
+            options:
+              - { label: Inside the name, value: inside }
+              - { label: Beside the name, value: beside }
           - name: hero_focus
             label: Photo focus
             widget: select
             default: center
-            hint: Which part of the photo to keep when it's cropped to fit the frame.
+            hint: Which part of the photo to keep when it's cropped to fit.
             options:
               - { label: Top, value: top }
               - { label: Centre, value: center }

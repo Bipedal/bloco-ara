@@ -1,0 +1,28 @@
+{{- /*
+  Web-sized versions of an uploaded photo.
+  Context: the path as saved by the editor, e.g. "/images/uploads/x.jpg".
+  Returns a dict: src, srcset, width, height (srcset empty when the file
+  can't be processed, e.g. an SVG or an outside link).
+*/ -}}
+{{- $out := dict "src" (. | relURL) "srcset" "" "width" 0 "height" 0 -}}
+{{- if strings.HasPrefix . "/" -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+    {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType -}}
+      {{- $r := .Filter images.AutoOrient -}}
+      {{- $set := slice -}}
+      {{- $big := false -}}
+      {{- range slice 640 1024 1600 2400 -}}
+        {{- if le . $r.Width -}}
+          {{- $big = $r.Resize (printf "%dx webp" .) -}}
+          {{- $set = $set | append (printf "%s %dw" $big.RelPermalink .) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if not $big -}}
+        {{- $big = $r.Resize (printf "%dx webp" $r.Width) -}}
+        {{- $set = $set | append (printf "%s %dw" $big.RelPermalink $r.Width) -}}
+      {{- end -}}
+      {{- $out = dict "src" $big.RelPermalink "srcset" (delimit $set ", ") "width" $big.Width "height" $big.Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

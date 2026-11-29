@@ -3,3 +3,16 @@ title = "Bloco Ara"
 timeZone = "Europe/Dublin"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "rss"]
+
+[imaging]
+  quality = 78
+
+# Photos uploaded through the editor live in static/images. Mounting them as
+# assets too lets the build make resized web versions of them.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/images"

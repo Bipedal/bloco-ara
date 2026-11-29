@@ -3,14 +3,39 @@
 {{- $img := .Params.hero_image }}
 {{- $intro := .Params.intro }}
 {{- $name := $s.name | default site.Title }}
-{{- if $img }}
+{{- $focus := .Params.hero_focus | default "center" }}
+{{- if and $img (eq .Params.hero_style "inside") }}
+{{- /* The photo shows through the letters of the name. */}}
+{{- $p := partial "photo.html" $img }}
+{{- $align := index (dict "top" "xMidYMin" "center" "xMidYMid" "bottom" "xMidYMax") $focus | default "xMidYMid" }}
+<section class="hero chrome knockout">
+  <div class="wrap">
+    <h1>
+      <span class="visually-hidden">{{ $name }}</span>
+      <svg class="knockout-name" viewBox="0 30 1000 184" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="hero-name">
+            <text x="0" y="207" textLength="1000" lengthAdjust="spacing">{{ upper $name }}</text>
+          </clipPath>
+        </defs>
+        <image href="{{ $p.src }}" x="0" y="30" width="1000" height="184" preserveAspectRatio="{{ $align }} slice" clip-path="url(#hero-name)"/>
+      </svg>
+    </h1>
+    {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
+  </div>
+</section>
+{{- else if $img }}
+{{- $p := partial "photo.html" $img }}
 <section class="hero chrome has-image">
   <div class="hero-copy">
     <h1 class="display">{{ $name }}</h1>
     {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
   </div>
   <div class="hero-media">
-    <img class="hero-image focus-{{ .Params.hero_focus | default "center" }}" src="{{ $img | relURL }}" alt="{{ .Params.hero_alt | default "" }}">
+    <img class="hero-image focus-{{ $focus }}" src="{{ $p.src }}"
+      {{- with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 700px) 100vw, 640px"{{ end }}
+      {{- if $p.width }} width="{{ $p.width }}" height="{{ $p.height }}"{{ end }}
+      alt="{{ .Params.hero_alt | default "" }}">
   </div>
 </section>
 {{- else }}
