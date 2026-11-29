@@ -24,14 +24,6 @@ collections:
         fields:
           - { name: name, label: Group name, widget: string }
           - { name: tagline, label: Short description, widget: string, hint: Shown in search results and link previews. }
-          - name: rehearsals
-            label: Rehearsals
-            widget: object
-            hint: Shown on the home page. Leave When and Where empty to hide the line.
-            fields:
-              - { name: when, label: When, widget: string, required: false, hint: "e.g. Tuesdays, 7–9pm" }
-              - { name: where, label: Where, widget: string, required: false }
-              - { name: map_link, label: Map link, widget: string, required: false, hint: Paste a Google Maps link to make the venue clickable. }
           - name: contact
             label: Contact
             widget: object
