@@ -18,7 +18,7 @@
             <text x="0" y="207" textLength="1000" lengthAdjust="spacing">{{ upper $name }}</text>
           </clipPath>
         </defs>
-        <image href="{{ $p.src }}" x="0" y="30" width="1000" height="184" preserveAspectRatio="{{ $align }} slice" clip-path="url(#hero-name)"/>
+        <image href="{{ $p.mid }}" x="0" y="30" width="1000" height="184" preserveAspectRatio="{{ $align }} slice" clip-path="url(#hero-name)"/>
       </svg>
     </h1>
     {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
