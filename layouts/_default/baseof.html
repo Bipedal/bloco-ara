@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
 </head>
-<body>
+<body{{ if .IsHome }} class="is-home"{{ end }}>
   {{ partial "header.html" . }}
   <main>
     {{ block "main" . }}{{ end }}

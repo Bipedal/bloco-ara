@@ -1,21 +1,26 @@
 {{ define "main" }}
 {{- $s := hugo.Data.site }}
 {{- $img := .Params.hero_image }}
-<section class="hero chrome{{ if $img }} has-image{{ end }}">
-  <div class="wrap">
-    <div>
-      <h1 class="display">{{ $s.name | default site.Title }}</h1>
-      {{- with .Params.intro }}
-      <div class="hero-text">{{ . | markdownify }}</div>
-      {{- end }}
-    </div>
-    {{- with $img }}
-    <div class="hero-media">
-      <img class="hero-image focus-{{ $.Params.hero_focus | default "center" }}" src="{{ . | relURL }}" alt="{{ $.Params.hero_alt | default "" }}">
-    </div>
-    {{- end }}
+{{- $intro := .Params.intro }}
+{{- $name := $s.name | default site.Title }}
+{{- if $img }}
+<section class="hero chrome has-image">
+  <div class="hero-copy">
+    <h1 class="display">{{ $name }}</h1>
+    {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
+  </div>
+  <div class="hero-media">
+    <img class="hero-image focus-{{ .Params.hero_focus | default "center" }}" src="{{ $img | relURL }}" alt="{{ .Params.hero_alt | default "" }}">
   </div>
 </section>
+{{- else }}
+<section class="hero chrome">
+  <div class="wrap">
+    <h1 class="display">{{ $name }}</h1>
+    {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
+  </div>
+</section>
+{{- end }}
 
 {{- with .Content }}
 <section class="section">
