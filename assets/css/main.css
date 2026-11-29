@@ -119,7 +119,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 /* Calendar page */
 .cal-top { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 .cal-subscribe { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.cal-subscribe .alt { font-size: 15px; }
+.cal-subscribe .alt { font-size: 15px; text-align: center; }
 .cal-layout { display: grid; gap: 40px; align-items: start; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .cal-layout h2 { font-size: 32px; margin-bottom: 12px; }
 .view-toggle { display: none; }

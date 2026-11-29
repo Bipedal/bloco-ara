@@ -8,8 +8,10 @@
     <h1 class="display h page-title">{{ .Title }}</h1>
     {{- with $cal.subscribe_google }}
     <div class="cal-subscribe">
-      <a class="btn btn-gold" href="{{ . }}">Add to your calendar</a>
-      {{- with $cal.subscribe_ics }}<a class="alt" href="{{ . | safeURL }}">Using Apple or Outlook? Subscribe here</a>{{ end }}
+      <a class="btn btn-gold" id="sub-main" href="{{ . }}">Add to your calendar</a>
+      {{- with $cal.subscribe_ics }}
+      <a class="alt" id="sub-alt" href="{{ . | safeURL }}" data-google="{{ $cal.subscribe_google }}">Other calendar app? Subscribe here</a>
+      {{- end }}
     </div>
     {{- end }}
   </div>
@@ -69,6 +71,16 @@
 </div>
 
 <script>
+(function () {
+  // Apple devices (iPadOS reports itself as a Mac) get the webcal:// link,
+  // which opens Apple Calendar; everything else gets the Google link.
+  var main = document.getElementById("sub-main"), alt = document.getElementById("sub-alt");
+  if (main && alt && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+    main.href = alt.href;
+    alt.href = alt.dataset.google;
+    alt.textContent = "Use Google Calendar instead";
+  }
+})();
 (function () {
   var layout = document.querySelector(".cal-layout");
   document.querySelectorAll(".view-toggle button").forEach(function (b, _, all) {
