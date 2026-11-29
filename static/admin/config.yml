@@ -47,6 +47,15 @@ collections:
           - { name: intro, label: Intro, widget: text, hint: One or two short sentences under the group name. }
           - { name: body, label: Main text, widget: markdown, required: false, hint: Anything you like, shown below the top section. Use headings, lists and links. Leave empty to hide. }
           - { name: hero_image, label: Main photo, widget: image, required: false }
+          - name: hero_focus
+            label: Photo focus
+            widget: select
+            default: center
+            hint: Which part of the photo to keep when it's cropped to fit the frame.
+            options:
+              - { label: Top, value: top }
+              - { label: Centre, value: center }
+              - { label: Bottom, value: bottom }
           - { name: hero_alt, label: Photo description, widget: string, required: false, hint: What's in the photo, for people using screen readers. }
       - name: resources
         label: Resources

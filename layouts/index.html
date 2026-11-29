@@ -11,7 +11,7 @@
     </div>
     {{- with $img }}
     <div class="hero-media">
-      <img class="hero-image" src="{{ . | relURL }}" alt="{{ $.Params.hero_alt | default "" }}">
+      <img class="hero-image focus-{{ $.Params.hero_focus | default "center" }}" src="{{ . | relURL }}" alt="{{ $.Params.hero_alt | default "" }}">
     </div>
     {{- end }}
   </div>
