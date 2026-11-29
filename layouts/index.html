@@ -6,9 +6,6 @@
     <div>
       <h1 class="display">{{ $s.name | default site.Title }}</h1>
       <div class="hero-text">{{ .Content }}</div>
-      {{- with $s.rehearsals }}{{ if or .when .where }}
-      <p class="hero-meta">Rehearsals: {{ .when }}{{ with .where }} at {{ if $s.rehearsals.map_link }}<a href="{{ $s.rehearsals.map_link }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ end }}</p>
-      {{- end }}{{ end }}
       {{- with site.GetPage "/calendar" }}
       <a class="btn btn-gold" href="{{ .RelPermalink }}">See the calendar</a>
       {{- end }}
