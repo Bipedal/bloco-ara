@@ -3,7 +3,7 @@
 <footer class="site-footer chrome">
   <div class="wrap">
     <div>
-      <div class="footer-name">{{ $s.name | default site.Title }}</div>
+      <img class="footer-logo" src="{{ "logo/bloco-ara-gold.svg" | relURL }}" alt="{{ $s.name | default site.Title }}" width="171" height="92">
       {{- with $s.tagline }}<p class="footer-tagline">{{ . }}</p>{{ end }}
     </div>
     <div class="footer-contact">

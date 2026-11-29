@@ -1,7 +1,7 @@
 {{- $here := .RelPermalink -}}
 <header class="site-header chrome">
   <div class="wrap">
-    <a class="site-name" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ hugo.Data.site.name | default site.Title }}</a>
+    <a class="site-name" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}><img src="{{ "logo/bloco-ara-gold.svg" | relURL }}" alt="{{ hugo.Data.site.name | default site.Title }}" width="86" height="46"></a>
     <nav class="site-nav" aria-label="Main">
       {{- range slice "/calendar" "/resources" }}
       {{- with site.GetPage . }}

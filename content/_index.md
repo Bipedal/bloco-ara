@@ -5,7 +5,6 @@ intro: |-
   Anyone can join, no experience needed.
 hero_image: /images/uploads/_DSC8680.jpg
 hero_alt: Tipperary Together Festival 2026
-hero_style: full
 ---
 
 **Bloco Ara** is named for the same river as Tipperary Town (_Tiobraid Árann_, meaning 'well of the Ara'). In Brazil, samba groups are frequently named for the neighborhood/block (bloco) of the players' locality.

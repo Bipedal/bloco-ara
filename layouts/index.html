@@ -1,44 +1,20 @@
 {{ define "main" }}
 {{- $s := hugo.Data.site }}
-{{- $img := .Params.hero_image }}
-{{- $intro := .Params.intro }}
 {{- $name := $s.name | default site.Title }}
-{{- $focus := .Params.hero_focus | default "center" }}
-{{- if and $img (eq .Params.hero_style "full") }}
-{{- /* Full-width photo at its natural shape, name hidden visually (being redesigned). */}}
-{{- $p := partial "photo.html" $img }}
-<section class="hero chrome full-photo">
-  <h1 class="visually-hidden">{{ $name }}</h1>
-  <img class="full-photo-img" src="{{ $p.src }}"
+{{- /* The logo is the page title, the intro sits beside it, then the photo full width at its natural shape. */}}
+<section class="hero chrome">
+  <div class="wrap home-title">
+    <h1><img src="{{ "logo/bloco-ara-gold.svg" | relURL }}" alt="{{ $name }}" width="372" height="200"></h1>
+    {{- with .Params.intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
+  </div>
+  {{- with .Params.hero_image }}
+  {{- $p := partial "photo.html" . }}
+  <img class="home-photo" src="{{ $p.src }}"
     {{- with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 1280px) 100vw, 1280px"{{ end }}
     {{- if $p.width }} width="{{ $p.width }}" height="{{ $p.height }}"{{ end }}
-    alt="{{ .Params.hero_alt | default "" }}">
-  {{- with $intro }}
-  <div class="wrap"><div class="hero-text">{{ . | markdownify }}</div></div>
+    alt="{{ $.Params.hero_alt | default "" }}">
   {{- end }}
 </section>
-{{- else if $img }}
-{{- $p := partial "photo.html" $img }}
-<section class="hero chrome has-image">
-  <div class="hero-copy">
-    <h1 class="display">{{ $name }}</h1>
-    {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
-  </div>
-  <div class="hero-media">
-    <img class="hero-image focus-{{ $focus }}" src="{{ $p.src }}"
-      {{- with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 700px) 100vw, 640px"{{ end }}
-      {{- if $p.width }} width="{{ $p.width }}" height="{{ $p.height }}"{{ end }}
-      alt="{{ .Params.hero_alt | default "" }}">
-  </div>
-</section>
-{{- else }}
-<section class="hero chrome">
-  <div class="wrap">
-    <h1 class="display">{{ $name }}</h1>
-    {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
-  </div>
-</section>
-{{- end }}
 
 {{- with .Content }}
 <section class="section">

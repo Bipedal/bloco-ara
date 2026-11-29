@@ -10,7 +10,7 @@
   <meta name="description" content="{{ . }}">
   {{- end }}
   <meta name="theme-color" content="#0B3D91">
-  <link rel="preload" href="{{ "fonts/anton-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/rubik-700.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
