@@ -1,0 +1,34 @@
+{{- /*
+  A photo cropped to a fixed shape, in several widths.
+  Context: dict "path" (as saved by the editor), "w" and "h" (the shape, e.g. 12 and 5),
+  "widths" (slice of pixel widths) and "anchor" (Smart, Top, Center or Bottom).
+  Smart lets Hugo pick the most interesting part of the photo.
+  Returns a dict: src, srcset, width, height (srcset empty if the file can't be processed).
+*/ -}}
+{{- $out := dict "src" (.path | relURL) "srcset" "" "width" 0 "height" 0 -}}
+{{- $anchor := .anchor | default "Smart" -}}
+{{- if strings.HasPrefix .path "/" -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .path) -}}
+    {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType -}}
+      {{- $r := .Filter images.AutoOrient -}}
+      {{- $set := slice -}}
+      {{- $last := false -}}
+      {{- range $.widths -}}
+        {{- $hgt := int (math.Round (div (mul (float .) $.h) $.w)) -}}
+        {{- if and (le . $r.Width) (le $hgt $r.Height) -}}
+          {{- $last = $r.Fill (printf "%dx%d %s webp" . $hgt $anchor) -}}
+          {{- $set = $set | append (printf "%s %dw" $last.RelPermalink .) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if not $last -}}
+        {{- $wd := $r.Width -}}
+        {{- $hgt := int (math.Round (div (mul (float $wd) $.h) $.w)) -}}
+        {{- if gt $hgt $r.Height }}{{ $hgt = $r.Height }}{{ $wd = int (math.Round (div (mul (float $hgt) $.w) $.h)) }}{{ end -}}
+        {{- $last = $r.Fill (printf "%dx%d %s webp" $wd $hgt $anchor) -}}
+        {{- $set = $set | append (printf "%s %dw" $last.RelPermalink $wd) -}}
+      {{- end -}}
+      {{- $out = dict "src" $last.RelPermalink "srcset" (delimit $set ", ") "width" $last.Width "height" $last.Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

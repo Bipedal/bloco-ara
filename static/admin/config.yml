@@ -47,6 +47,16 @@ collections:
           - { name: intro, label: Intro, widget: text, hint: One or two short sentences under the group name. }
           - { name: body, label: Main text, widget: markdown, required: false, hint: Anything you like, shown below the top section. Use headings, lists and links. Leave empty to hide. }
           - { name: hero_image, label: Main photo, widget: image, required: false }
+          - name: hero_crop
+            label: Photo crop
+            widget: select
+            default: Smart
+            hint: The photo is cropped to a wide banner. Automatic picks the most interesting part; choose another if it cuts off something important.
+            options:
+              - { label: Automatic, value: Smart }
+              - { label: Keep the top, value: Top }
+              - { label: Keep the middle, value: Center }
+              - { label: Keep the bottom, value: Bottom }
           - { name: hero_alt, label: Photo description, widget: string, required: false, hint: What's in the photo, for people using screen readers. }
       - name: resources
         label: Resources

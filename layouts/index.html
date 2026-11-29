@@ -1,18 +1,24 @@
 {{ define "main" }}
 {{- $s := hugo.Data.site }}
 {{- $name := $s.name | default site.Title }}
-{{- /* The logo is the page title, the intro sits beside it, then the photo full width at its natural shape. */}}
+{{- /* The logo is the page title, the intro sits beside it, then the photo as a wide banner. */}}
 <section class="hero chrome">
   <div class="wrap home-title">
     <h1><img src="{{ "logo/bloco-ara-gold.svg" | relURL }}" alt="{{ $name }}" width="372" height="200"></h1>
     {{- with .Params.intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
   </div>
   {{- with .Params.hero_image }}
-  {{- $p := partial "photo.html" . }}
-  <img class="home-photo" src="{{ $p.src }}"
-    {{- with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 1280px) 100vw, 1280px"{{ end }}
-    {{- if $p.width }} width="{{ $p.width }}" height="{{ $p.height }}"{{ end }}
-    alt="{{ $.Params.hero_alt | default "" }}">
+  {{- /* A wide banner on desktop, 16:9 on phones. "Smart" lets Hugo find the interesting part of the photo. */}}
+  {{- $anchor := $.Params.hero_crop | default "Smart" }}
+  {{- $wide := partial "banner.html" (dict "path" . "w" 12 "h" 5 "widths" (slice 1280 1920 2560) "anchor" $anchor) }}
+  {{- $phone := partial "banner.html" (dict "path" . "w" 16 "h" 9 "widths" (slice 640 960 1280) "anchor" $anchor) }}
+  <picture class="home-photo">
+    {{- with $phone.srcset }}<source media="(max-width: 700px)" srcset="{{ . }}" sizes="100vw" width="{{ $phone.width }}" height="{{ $phone.height }}">{{ end }}
+    <img src="{{ $wide.src }}"
+      {{- with $wide.srcset }} srcset="{{ . }}" sizes="(max-width: 1280px) 100vw, 1280px"{{ end }}
+      {{- if $wide.width }} width="{{ $wide.width }}" height="{{ $wide.height }}"{{ end }}
+      alt="{{ $.Params.hero_alt | default "" }}">
+  </picture>
   {{- end }}
 </section>
 
