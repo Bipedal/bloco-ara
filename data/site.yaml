@@ -1,9 +1,5 @@
 name: Bloco Ara
 tagline: Samba reggae drumming in Tipperary Town
-rehearsals:
-  when: "[Day], [time]"
-  where: "[Venue]"
-  map_link: ""
 contact:
   email: drum@framedrag.ie
   whatsapp: ""
