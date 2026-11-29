@@ -50,9 +50,9 @@ collections:
           - name: hero_style
             label: Photo style
             widget: select
-            default: inside
+            default: full
             options:
-              - { label: Inside the name, value: inside }
+              - { label: Full width, value: full }
               - { label: Beside the name, value: beside }
           - name: hero_focus
             label: Photo focus

@@ -229,10 +229,7 @@ body { max-width: 1280px; margin: 0 auto; }
 .hero-image.focus-bottom { object-position: center bottom; }
 .prose img { height: auto; }
 
-/* Home photo inside the letters of the name */
-.knockout .wrap { padding-top: 40px; padding-bottom: 56px; }
-.knockout h1 { margin: 0; line-height: 0; }
-.knockout-name { display: block; width: 100%; height: auto; }
-.knockout-name text { font-family: var(--display); font-size: 240px; }
-.knockout .hero-text { max-width: 40ch; margin-top: 24px; }
-@media (max-width: 700px) { .knockout .wrap { padding-top: 24px; padding-bottom: 32px; } }
+/* Home photo full width, at its natural shape */
+.full-photo-img { display: block; width: 100%; height: auto; }
+.full-photo .wrap { padding-top: 24px; padding-bottom: 40px; }
+.full-photo .hero-text { margin: 0; max-width: 40ch; }

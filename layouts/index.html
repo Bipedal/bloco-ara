@@ -4,25 +4,18 @@
 {{- $intro := .Params.intro }}
 {{- $name := $s.name | default site.Title }}
 {{- $focus := .Params.hero_focus | default "center" }}
-{{- if and $img (eq .Params.hero_style "inside") }}
-{{- /* The photo shows through the letters of the name. */}}
+{{- if and $img (eq .Params.hero_style "full") }}
+{{- /* Full-width photo at its natural shape, name hidden visually (being redesigned). */}}
 {{- $p := partial "photo.html" $img }}
-{{- $align := index (dict "top" "xMidYMin" "center" "xMidYMid" "bottom" "xMidYMax") $focus | default "xMidYMid" }}
-<section class="hero chrome knockout">
-  <div class="wrap">
-    <h1>
-      <span class="visually-hidden">{{ $name }}</span>
-      <svg class="knockout-name" viewBox="0 30 1000 184" aria-hidden="true" focusable="false">
-        <defs>
-          <clipPath id="hero-name">
-            <text x="0" y="207" textLength="1000" lengthAdjust="spacing">{{ upper $name }}</text>
-          </clipPath>
-        </defs>
-        <image href="{{ $p.mid }}" x="0" y="30" width="1000" height="184" preserveAspectRatio="{{ $align }} slice" clip-path="url(#hero-name)"/>
-      </svg>
-    </h1>
-    {{- with $intro }}<div class="hero-text">{{ . | markdownify }}</div>{{ end }}
-  </div>
+<section class="hero chrome full-photo">
+  <h1 class="visually-hidden">{{ $name }}</h1>
+  <img class="full-photo-img" src="{{ $p.src }}"
+    {{- with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 1280px) 100vw, 1280px"{{ end }}
+    {{- if $p.width }} width="{{ $p.width }}" height="{{ $p.height }}"{{ end }}
+    alt="{{ .Params.hero_alt | default "" }}">
+  {{- with $intro }}
+  <div class="wrap"><div class="hero-text">{{ . | markdownify }}</div></div>
+  {{- end }}
 </section>
 {{- else if $img }}
 {{- $p := partial "photo.html" $img }}
