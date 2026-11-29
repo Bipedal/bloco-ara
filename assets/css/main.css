@@ -194,6 +194,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .footer-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
 .footer-place { color: var(--on-blue-muted); }
+.footer-credit { flex-basis: 100%; font-size: 12px; color: #85B7EB; margin: 8px 0 0; }
+.footer-credit a { color: inherit; }
 @media (max-width: 700px) {
   .site-footer .wrap { flex-direction: column; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; }
   .footer-name { font-size: 32px; }
@@ -201,9 +203,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 }
 
 /* Wide screens: the page sits in a 1280px frame on a dark blue background.
-   The background pattern is a clave written out as dots, accents larger;
-   each row is shifted so accents never stack into columns. */
-html { background: #082B66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='96' fill='%230F4399'%3E%3Ccircle cx='4' cy='12' r='2.4'/%3E%3Ccircle cx='12' cy='12' r='1.2'/%3E%3Ccircle cx='20' cy='12' r='1.2'/%3E%3Ccircle cx='28' cy='12' r='2.4'/%3E%3Ccircle cx='36' cy='12' r='1.2'/%3E%3Ccircle cx='44' cy='12' r='1.2'/%3E%3Ccircle cx='52' cy='12' r='2.4'/%3E%3Ccircle cx='60' cy='12' r='1.2'/%3E%3Ccircle cx='68' cy='12' r='1.2'/%3E%3Ccircle cx='76' cy='12' r='1.2'/%3E%3Ccircle cx='84' cy='12' r='2.4'/%3E%3Ccircle cx='92' cy='12' r='1.2'/%3E%3Ccircle cx='100' cy='12' r='2.4'/%3E%3Ccircle cx='108' cy='12' r='1.2'/%3E%3Ccircle cx='116' cy='12' r='1.2'/%3E%3Ccircle cx='124' cy='12' r='1.2'/%3E%3Ccircle cx='4' cy='36' r='1.2'/%3E%3Ccircle cx='12' cy='36' r='2.4'/%3E%3Ccircle cx='20' cy='36' r='1.2'/%3E%3Ccircle cx='28' cy='36' r='1.2'/%3E%3Ccircle cx='36' cy='36' r='2.4'/%3E%3Ccircle cx='44' cy='36' r='1.2'/%3E%3Ccircle cx='52' cy='36' r='1.2'/%3E%3Ccircle cx='60' cy='36' r='2.4'/%3E%3Ccircle cx='68' cy='36' r='1.2'/%3E%3Ccircle cx='76' cy='36' r='1.2'/%3E%3Ccircle cx='84' cy='36' r='1.2'/%3E%3Ccircle cx='92' cy='36' r='2.4'/%3E%3Ccircle cx='100' cy='36' r='1.2'/%3E%3Ccircle cx='108' cy='36' r='2.4'/%3E%3Ccircle cx='116' cy='36' r='1.2'/%3E%3Ccircle cx='124' cy='36' r='1.2'/%3E%3Ccircle cx='4' cy='60' r='1.2'/%3E%3Ccircle cx='12' cy='60' r='1.2'/%3E%3Ccircle cx='20' cy='60' r='1.2'/%3E%3Ccircle cx='28' cy='60' r='2.4'/%3E%3Ccircle cx='36' cy='60' r='1.2'/%3E%3Ccircle cx='44' cy='60' r='2.4'/%3E%3Ccircle cx='52' cy='60' r='1.2'/%3E%3Ccircle cx='60' cy='60' r='1.2'/%3E%3Ccircle cx='68' cy='60' r='1.2'/%3E%3Ccircle cx='76' cy='60' r='2.4'/%3E%3Ccircle cx='84' cy='60' r='1.2'/%3E%3Ccircle cx='92' cy='60' r='1.2'/%3E%3Ccircle cx='100' cy='60' r='2.4'/%3E%3Ccircle cx='108' cy='60' r='1.2'/%3E%3Ccircle cx='116' cy='60' r='1.2'/%3E%3Ccircle cx='124' cy='60' r='2.4'/%3E%3Ccircle cx='4' cy='84' r='1.2'/%3E%3Ccircle cx='12' cy='84' r='1.2'/%3E%3Ccircle cx='20' cy='84' r='2.4'/%3E%3Ccircle cx='28' cy='84' r='1.2'/%3E%3Ccircle cx='36' cy='84' r='2.4'/%3E%3Ccircle cx='44' cy='84' r='1.2'/%3E%3Ccircle cx='52' cy='84' r='1.2'/%3E%3Ccircle cx='60' cy='84' r='1.2'/%3E%3Ccircle cx='68' cy='84' r='2.4'/%3E%3Ccircle cx='76' cy='84' r='1.2'/%3E%3Ccircle cx='84' cy='84' r='1.2'/%3E%3Ccircle cx='92' cy='84' r='2.4'/%3E%3Ccircle cx='100' cy='84' r='1.2'/%3E%3Ccircle cx='108' cy='84' r='1.2'/%3E%3Ccircle cx='116' cy='84' r='2.4'/%3E%3Ccircle cx='124' cy='84' r='1.2'/%3E%3C/svg%3E") 0 0 / 128px 96px; }
+   Behind everything runs the River Ara (OpenStreetMap), drawn twice in the same
+   place: dark blue outside the frame, sand on the page. It scales with the
+   screen width so it always crosses from edge to edge; phones get a shorter
+   stretch of river. */
+html { background: #082B66 url("/river/ara-wide-out.svg") center top / 100vw auto no-repeat; }
+body { background: var(--paper) url("/river/ara-wide-in.svg") center top / 100vw auto no-repeat; }
+@media (max-width: 700px) {
+  html { background-image: url("/river/ara-phone-out.svg"); }
+  body { background-image: url("/river/ara-phone-in.svg"); }
+}
 body { max-width: 1280px; margin: 0 auto; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
