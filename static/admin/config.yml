@@ -30,7 +30,6 @@ collections:
             hint: Shown in the footer. Leave empty to hide.
             fields:
               - { name: email, label: Email, widget: string, required: false }
-              - { name: whatsapp, label: WhatsApp link, widget: string, required: false }
           - name: calendar_ics
             label: Google Calendar public iCal address
             widget: string
@@ -58,6 +57,12 @@ collections:
               - { label: Keep the middle, value: Center }
               - { label: Keep the bottom, value: Bottom }
           - { name: hero_alt, label: Photo description, widget: string, required: false, hint: What's in the photo, for people using screen readers. }
+      - name: info
+        label: Info
+        file: content/info.md
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: body, label: Page content, widget: markdown, required: false }
       - name: resources
         label: Resources
         file: content/resources.md
