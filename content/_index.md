@@ -1,6 +1,7 @@
 ---
 title: Home
 intro: Tipperary Town's samba reggae drumming group.
+description: Samba reggae drumming in Tipperary Town
 hero_image: /images/uploads/Practices/_DSC8680.jpg
 hero_crop: Center
 hero_alt: Tipperary Together Festival 2026

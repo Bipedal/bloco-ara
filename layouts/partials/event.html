@@ -1,6 +1,6 @@
 {{- /* One event card. Context: dict "e" (event) "full" (show description). */ -}}
 {{- $e := .e -}}
-<li class="event {{ $e.kind }}">
+<li class="event {{ $e.kind }}" id="{{ printf "event-%s-%s" $e.date (replace $e.time ":" "") }}">
   <div class="event-date" aria-hidden="true">
     <span class="dow">{{ $e.day }}</span>
     <span class="num">{{ $e.daynum }}</span>

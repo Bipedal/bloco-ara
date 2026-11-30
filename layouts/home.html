@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $cal := hugo.Data.events }}
+{{- $today := now.Format "2006-01-02" }}
+{{- $next := "" }}
+{{- range $cal.events }}{{ if and (not $next) (ge .date $today) }}{{ $next = . }}{{ end }}{{ end }}
+{{- $place := "" }}{{ $time := "" }}
+{{- with $next }}{{ $place = index (split .location ",") 0 }}{{ $time = .time }}{{ with .end_time }}{{ $time = printf "%s–%s" $time . }}{{ end }}{{ end }}
+{{- $calPage := site.GetPage "/calendar" }}
+<section class="home-top">
+  <h1 class="home-logo"><img src="{{ "logo/bloco-ara-blue.svg" | relURL }}" alt="{{ site.Title }}" width="372" height="200"></h1>
+  {{- with $next }}
+  <a class="next-chip" href="{{ $calPage.RelPermalink }}#{{ printf "event-%s-%s" .date (replace .time ":" "") }}">
+    <span class="lbl">Next</span>
+    <span class="dow">{{ .day }}</span>
+    <span class="num">{{ .daynum }}</span>
+    <span class="mon">{{ .month_short }}</span>
+    <span class="time">{{ .time }}</span>
+    <span class="visually-hidden">Next session: {{ .day }} {{ .daynum }} {{ .month_short }}, {{ $time }}, {{ $place }}. Details on the calendar.</span>
+  </a>
+  {{- end }}
+  {{- with .Description }}<p class="home-tagline">{{ . }}</p>{{ end }}
+</section>
+
+{{- with .Params.hero_image }}
+{{- $p := partial "banner.html" (dict "path" . "w" 16 "h" 9 "widths" (slice 720 1440) "anchor" ($.Params.hero_crop | default "Smart")) }}
+<figure class="home-photo"><img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) 100vw, 720px"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $.Params.hero_alt }}"></figure>
+{{- end }}
+
+<div class="post-content md-content">{{ .Content }}</div>
+{{ end }}
