@@ -1,3 +1,4 @@
+theme = "PaperMod"
 baseURL = "https://drum.framedrag.ie/"
 title = "Bloco Ara"
 timeZone = "Europe/Dublin"
@@ -16,3 +17,34 @@ disableKinds = ["taxonomy", "term", "rss"]
   [[module.mounts]]
     source = "static/images"
     target = "assets/images"
+
+
+[menus]
+  [[menus.main]]
+    name = "Info"
+    url = "/info/"
+    weight = 1
+  [[menus.main]]
+    name = "Calendar"
+    url = "/calendar/"
+    weight = 2
+  [[menus.main]]
+    name = "Resources"
+    url = "/resources/"
+    weight = 3
+
+[params]
+  defaultTheme = "light"
+  disableThemeToggle = true
+  ShowReadingTime = false
+  ShowBreadCrumbs = false
+  ShowPostNavLinks = false
+  ShowShareButtons = false
+  ShowCodeCopyButtons = false
+  hideMeta = true
+  # Our own footer (layouts/_partials/extend_footer.html) replaces the theme's.
+  hideFooter = true
+  disableScrollToTop = true
+  [params.label]
+    icon = "/logo/bloco-ara-blue.svg"
+    iconHeight = 44

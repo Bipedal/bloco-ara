@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $cal := hugo.Data.events }}
+{{- $today := now.Format "2006-01-02" }}
+{{- $upcoming := slice }}
+{{- range $cal.events }}{{ if ge .date $today }}{{ $upcoming = $upcoming | append . }}{{ end }}{{ end }}
+<article class="first-entry home-info">
+  <header class="entry-header"><h1>{{ .Params.intro }}</h1></header>
+</article>
+
+<section class="home-next" aria-labelledby="next-h">
+  <h2 id="next-h">Next sessions</h2>
+  {{- with first 3 $upcoming }}
+  <ul class="events">{{ range . }}{{ partial "event.html" (dict "e" . "full" false) }}{{ end }}</ul>
+  {{- else }}<p>Nothing on the calendar yet.</p>{{ end }}
+  {{- with site.GetPage "/calendar" }}<p class="more"><a href="{{ .RelPermalink }}">Full calendar</a></p>{{ end }}
+</section>
+
+{{- with .Params.hero_image }}
+{{- $p := partial "banner.html" (dict "path" . "w" 16 "h" 9 "widths" (slice 720 1440) "anchor" ($.Params.hero_crop | default "Smart")) }}
+<figure class="home-photo"><img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) 100vw, 720px"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $.Params.hero_alt }}"></figure>
+{{- end }}
+
+<div class="post-content md-content">{{ .Content }}</div>
+{{ end }}
