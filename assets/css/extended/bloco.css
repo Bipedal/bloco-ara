@@ -174,12 +174,14 @@ h1, h2, h3, .home-info h1, .page-header h1, .post-title { font-family: var(--dis
 .footer a { color: inherit; }
 .list { background: var(--theme); }
 [hidden] { display: none !important; }
-.site-foot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 15px; color: var(--secondary); }
-/* Email as a slim gold button. It looks 34px tall, but the tap area is 44px (::before). */
-.site-foot a { position: relative; display: inline-flex; align-items: center; min-height: 34px; padding: 0 16px; border-radius: 8px; color: var(--ink); font-weight: 500; text-decoration: none; }
-.site-foot a::before { content: ""; position: absolute; inset: -5px 0; }
-.site-foot a { background: var(--gold); }
-.site-foot a:hover { background: var(--gold-hover); }
+/* Footer: a full-width blue band with a gold line on top, mirroring the header stripe.
+   Gold logo with the email beside it, the email centred on the gap between "bloco" and "ara"
+   (57.75% down the logo). */
+.footer.site-foot { --fl: 56px; max-width: none; margin: 56px 0 0; padding: 28px 16px 32px; background: var(--blue); border-top: 3px solid var(--gold); display: flex; justify-content: center; align-items: flex-start; gap: 20px; font-size: 17px; line-height: 1.4; }
+.site-foot .foot-logo { display: block; height: var(--fl); width: auto; }
+/* Email in gold on blue (about 6.7:1). Tap area 44px tall. */
+.footer.site-foot a { display: inline-flex; align-items: center; min-height: 44px; margin-top: calc(var(--fl) * .5775 - 22px); padding: 0 4px; color: var(--gold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.footer.site-foot a:hover { color: #fff; }
 
 /* Home: logo with the description set as one block beneath it */
 .home-top { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: 12px; margin: 0 0 24px; padding-top: 28px; }
