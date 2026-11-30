@@ -76,21 +76,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 @media (max-width: 700px) { .btn { width: 100%; min-height: 52px; font-size: 17px; } }
 
 /* Home: the logo is the page title, with the intro beside it, then the photo full width at its natural shape. */
-.home-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-top: 40px; padding-bottom: 40px; }
+.home-title { display: flex; align-items: flex-end; justify-content: flex-start; gap: 24px 48px; flex-wrap: wrap; padding-top: 40px; padding-bottom: 40px; }
 .home-title h1 { margin: 0; }
 .home-title h1 img { display: block; height: 200px; width: auto; }
-.hero-text { font-size: 21px; margin: 0 0 6px; max-width: 30ch; }
+.hero-text { font-size: 21px; margin: 0; white-space: nowrap; }
 .hero-text p { margin: 0; }
 .home-photo, .home-photo img { display: block; width: 100%; height: auto; }
 @media (max-width: 700px) {
   .home-title { padding-top: 28px; padding-bottom: 28px; }
   .home-title h1 img { height: 120px; }
-  .hero-text { font-size: 18px; }
+  .hero-text { font-size: 18px; white-space: normal; }
 }
 
 /* Gold line under the blue top of every page */
 .site-header { border-bottom: 6px solid var(--gold); }
-.is-home .site-header { border-bottom: 0; }
 .hero { border-bottom: 6px solid var(--gold); }
 
 /* Sections */

@@ -3,7 +3,7 @@
   <div class="wrap">
     <a class="site-name" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}><img src="{{ "logo/bloco-ara-gold.svg" | relURL }}" alt="{{ hugo.Data.site.name | default site.Title }}" width="86" height="46"></a>
     <nav class="site-nav" aria-label="Main">
-      {{- range slice "/calendar" "/resources" }}
+      {{- range slice "/info" "/calendar" "/resources" }}
       {{- with site.GetPage . }}
       <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $here }} aria-current="page"{{ end }}>{{ .Title }}</a>
       {{- end }}

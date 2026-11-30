@@ -7,14 +7,11 @@
       {{- with $s.tagline }}<p class="footer-tagline">{{ . }}</p>{{ end }}
     </div>
     <div class="footer-contact">
-      {{- if and $c (or $c.email $c.whatsapp) }}
+      {{- with $c.email }}
       <div class="footer-links">
-        {{- with $c.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
-        {{- with $c.whatsapp }}<a href="{{ . }}">WhatsApp</a>{{ end }}
+        <a href="mailto:{{ . }}">{{ . }}</a>
       </div>
-      {{- end }}
-      <div class="footer-place">Tipperary Town</div>
+      {{ end }}
     </div>
-    <p class="footer-credit">River Ara: map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
   </div>
 </footer>
