@@ -1,7 +1,5 @@
 {{- /* Our footer. The theme's own footer is switched off with hideFooter in hugo.toml. */ -}}
 {{- $s := hugo.Data.site -}}
 <footer class="footer site-foot">
-  {{- with site.Home.Description }}<span>{{ . }}</span>{{ end }}
-  {{- with $s.contact.email }}<span><a href="mailto:{{ . }}">{{ . }}</a></span>{{ end }}
-  <span>Built with <a href="https://gohugo.io/">Hugo</a> and <a href="https://github.com/adityatelange/hugo-PaperMod/">PaperMod</a></span>
+  {{- with $s.contact.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
 </footer>

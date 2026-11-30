@@ -159,24 +159,58 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 }
 body { font-family: var(--body); font-size: 18px; }
 h1, h2, h3, .home-info h1, .page-header h1, .post-title { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; color: var(--blue); }
-.header { border-bottom: 6px solid var(--gold); }
+/* Thinner than the stem of the "l" in the header logo (about 4.75px at 44px tall) */
+.header { border-bottom: 3px solid var(--gold); }
 .logo a { font-size: 0; }
-.logo a img { margin-inline-end: 0; }
+.logo a img { margin-inline-end: 0; border-radius: 0; } /* the theme rounds logo corners, which clipped the "b" */
 #menu a { font-size: 17px; font-weight: 500; color: var(--ink); }
 #menu .active { border-bottom: 3px solid var(--gold); font-weight: 800; }
 .post-content a, .home-next a, .main a { color: var(--blue); }
-.home-info h1 { font-size: 40px; line-height: 1.1; margin: 0; }
-.first-entry.home-info { min-height: 0; margin: 24px 0 28px; }
-.home-next h2 { font-size: 24px; margin: 0 0 12px; }
-.home-next .more { margin: 10px 0 0; font-weight: 800; }
 .home-photo { margin: 36px 0 28px; }
 .home-photo img { width: 100%; height: auto; border-radius: 6px; }
 .wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .section { padding-top: 16px; }
 .cal-layout { grid-template-columns: minmax(0, 1fr); }
 .footer a { color: inherit; }
-@media (max-width: 700px) { .home-info h1 { font-size: 30px; } }
 .list { background: var(--theme); }
 [hidden] { display: none !important; }
-.site-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: 15px; color: var(--secondary); }
-.site-foot a { color: var(--blue); }
+.site-foot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 15px; color: var(--secondary); }
+/* Email as a slim gold button. It looks 34px tall, but the tap area is 44px (::before). */
+.site-foot a { position: relative; display: inline-flex; align-items: center; min-height: 34px; padding: 0 16px; border-radius: 8px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.site-foot a::before { content: ""; position: absolute; inset: -5px 0; }
+.site-foot a { background: var(--gold); }
+.site-foot a:hover { background: var(--gold-hover); }
+
+/* Home: logo with the description set as one block beneath it */
+.home-top { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: 12px; margin: 0 0 24px; padding-top: 28px; }
+.home-tagline { grid-column: 1 / -1; }
+.home-logo { margin: 0; line-height: 0; }
+.home-logo img { display: block; height: 200px; width: auto; }
+.home-tagline { margin: 48px 0 8px; font-size: 21px; color: var(--secondary); text-align: center; }
+.home-photo { margin: 0 0 28px; }
+
+/* Next session as a tall date tile to the right of the logo */
+/* Top lines up with the x-height of "bloco" (16.5% down the logo), bottom with the foot of "ara". */
+.next-chip { box-sizing: border-box; height: 167px; margin-top: 33px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 92px; padding: 8px 6px; background: var(--gold); color: var(--ink) !important; text-decoration: none; border-radius: 10px; line-height: 1; text-transform: uppercase; font-family: var(--display); font-weight: 700; text-align: center; }
+.next-chip .lbl { font-size: 12px; letter-spacing: .08em; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.next-chip .dow, .next-chip .mon { font-size: 16px; }
+.next-chip .num { font-size: 44px; line-height: .95; }
+.next-chip .time { font-family: var(--body); font-weight: 800; font-size: 15px; margin-top: 6px; text-transform: none; }
+.next-chip:hover { background: var(--gold-hover); }
+
+@media (max-width: 700px) {
+  .home-logo img { height: 120px; }
+  .home-tagline { font-size: 18px; margin-top: 36px; }
+  .next-chip { height: 100px; margin-top: 20px; width: 66px; padding: 4px; border-radius: 8px; gap: 1px; }
+  .next-chip .lbl { font-size: 10px; margin-bottom: 2px; padding-bottom: 3px; }
+  .next-chip .dow, .next-chip .mon { font-size: 13px; }
+  .next-chip .num { font-size: 26px; }
+  .next-chip .time { font-size: 12px; margin-top: 2px; }
+}
+
+/* The River Ara (OpenStreetMap) drawn in sand behind the page, edge to edge */
+body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center top / 100vw auto no-repeat; }
+@media (max-width: 700px) { body, body.list { background-image: url("/river/ara-phone-in.svg"); } }
+
+/* An event linked to from the home page gets a gold outline */
+.event:target { outline: 3px solid var(--gold); outline-offset: 2px; scroll-margin-top: 24px; }
