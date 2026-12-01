@@ -252,8 +252,8 @@ body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center 
 @media (max-width: 700px) { .home-logo img { height: 104px; } }
 
 /* "Next" in outline letters */
-.next-chip .lbl { color: transparent; -webkit-text-stroke: 1px var(--ink); paint-order: stroke; font-size: 16px; letter-spacing: .06em; }
-@media (max-width: 700px) { .next-chip .lbl { font-size: 13px; } }
+.next-chip .lbl { color: transparent; -webkit-text-stroke: 1px var(--ink); paint-order: stroke; font-size: 21px; letter-spacing: .04em; }
+@media (max-width: 700px) { .next-chip .lbl { font-size: 17px; } }
 
 /* Home page: no small logo in the header (the big one is right below), and the logo row
    spans the menu's width so the big logo lines up with the photo and the tile with "Calendar". */
