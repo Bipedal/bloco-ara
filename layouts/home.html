@@ -21,12 +21,18 @@
     <span class="visually-hidden">Next session: {{ .day }} {{ .daynum }} {{ .month_short }}, {{ $time }}, {{ $place }}. Details on the calendar.</span>
   </a>
   {{- end }}
-  {{- with .Description }}<p class="home-tagline">{{ . }}</p>{{ end }}
 </section>
 
 {{- with .Params.hero_image }}
-{{- $p := partial "banner.html" (dict "path" . "w" 2 "h" 1 "widths" (slice 720 1440) "anchor" ($.Params.hero_crop | default "Smart")) }}
-<figure class="home-photo"><img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) 92vw, 722px"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $.Params.hero_alt }}"></figure>
+{{- /* Phones: 2:1, edge to edge. Wider screens: a wider crop, as wide as the menu. */}}
+{{- $anchor := $.Params.hero_crop | default "Smart" }}
+{{- $dw := getenv "HUGO_DA" | default "3" | int }}
+{{- $p := partial "banner.html" (dict "path" . "w" 2 "h" 1 "widths" (slice 720 1440) "anchor" $anchor) }}
+{{- $d := partial "banner.html" (dict "path" . "w" $dw "h" 1 "widths" (slice 1024 2048) "anchor" $anchor) }}
+<figure class="home-photo"><picture>
+  {{- with $d.srcset }}<source media="(min-width: 701px)" srcset="{{ . }}" sizes="min(100vw, 1024px)" width="{{ $d.width }}" height="{{ $d.height }}">{{ end }}
+  <img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $.Params.hero_alt }}">
+</picture></figure>
 {{- end }}
 
 <div class="post-content md-content">{{ .Content }}</div>
