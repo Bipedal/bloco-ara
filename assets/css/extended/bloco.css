@@ -161,8 +161,8 @@ body { font-family: var(--body); font-size: 18px; }
 h1, h2, h3, .home-info h1, .page-header h1, .post-title { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; color: var(--blue); }
 /* Thinner than the stem of the "l" in the header logo (about 4.75px at 44px tall) */
 .header { border-bottom: 3px solid var(--gold); background: var(--theme); position: relative; z-index: 1; }
-/* Phone side margins: PaperMod uses 14px. GOV.UK Frontend uses 15px and Material 16px; 20px is GOV.UK spacing unit 6 on small screens. */
-@media screen and (max-width: 768px) { :root { --gap: 20px; } }
+/* Phone side margins: 16px, as in Material Design's layout grid (PaperMod uses 14px; GOV.UK Frontend 15px). */
+@media screen and (max-width: 768px) { :root { --gap: 16px; } }
 .logo a { font-size: 0; }
 .logo a img { margin-inline-end: 0; border-radius: 0; } /* the theme rounds logo corners, which clipped the "b" */
 #menu a { font-size: 17px; font-weight: 500; color: var(--ink); }
