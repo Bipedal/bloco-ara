@@ -194,15 +194,13 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 
 /* Home: logo with the description set as one block beneath it */
 .home-top { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: 12px; margin: 0 0 24px; padding-top: 28px; }
-.home-tagline { grid-column: 1 / -1; }
 .home-logo { margin: 0; line-height: 0; }
 .home-logo img { display: block; height: 200px; width: auto; }
-.home-tagline { margin: 48px 0 8px; font-size: 21px; color: var(--secondary); text-align: center; }
-.home-photo { margin: 0 0 28px; }
+.home-photo { margin: 0 auto 28px; width: 95%; } /* a little narrower than the text, centred */
 
 /* Next session as a tall date tile to the right of the logo */
 /* Top lines up with the x-height of "bloco" (16.5% down the logo), bottom with the foot of "ara". */
-.next-chip { box-sizing: border-box; height: 167px; margin-top: 33px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 92px; padding: 8px 6px; background: var(--gold); color: var(--ink) !important; text-decoration: none; border-radius: 10px; line-height: 1; text-transform: uppercase; font-family: var(--display); font-weight: 700; text-align: center; }
+.next-chip { box-sizing: border-box; height: 150px; margin-top: 33px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 92px; padding: 8px 6px; background: var(--gold); color: var(--ink) !important; text-decoration: none; border-radius: 10px; line-height: 1; text-transform: uppercase; font-family: var(--display); font-weight: 700; text-align: center; }
 .next-chip .lbl { font-size: 12px; letter-spacing: .08em; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
 .next-chip .dow, .next-chip .mon { font-size: 16px; }
 .next-chip .num { font-size: 44px; line-height: .95; }
@@ -216,7 +214,6 @@ body { container-type: inline-size; }
 
 @media (max-width: 700px) {
   .home-logo img { height: 120px; }
-  .home-tagline { font-size: 18px; margin-top: 36px; }
   .next-chip { height: 100px; margin-top: 20px; width: 66px; padding: 4px; border-radius: 8px; gap: 1px; }
   .next-chip .lbl { font-size: 10px; margin-bottom: 2px; padding-bottom: 3px; }
   .next-chip .dow, .next-chip .mon { font-size: 13px; }
@@ -238,3 +235,28 @@ body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center 
    word in the menu's font sets the width. */
 .next-chip, .next-chip[class] { width: auto; padding-left: 0; padding-right: 0; }
 .next-chip .sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font: 500 17px/1 var(--body); letter-spacing: normal; text-transform: none; white-space: nowrap; }
+
+/* Home photo: as wide as the menu on wider screens (lines up with the header logo and the
+   date tile), edge to edge on phones. */
+.home-photo, .home-photo[class] { width: min(100cqw - var(--gap) * 2, var(--nav-width)); margin: 28px 0 28px calc((100% - min(100cqw - var(--gap) * 2, var(--nav-width))) / 2); }
+.home-photo img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .home-photo, .home-photo[class] { width: 100cqw; margin-left: calc((100% - 100cqw) / 2); margin-top: 20px; }
+  .home-photo img { border-radius: 0; }
+}
+
+/* Smaller logo and less space above it now the tagline is gone */
+.home-top { padding-top: 20px; margin-bottom: 0; }
+.home-logo img { height: 160px; }
+.next-chip { margin-top: calc(-1 * (var(--gap) + 20px)); }
+@media (max-width: 700px) { .home-logo img { height: 104px; } }
+
+/* "Next" in outline letters */
+.next-chip .lbl { color: transparent; -webkit-text-stroke: 1px var(--ink); paint-order: stroke; font-size: 21px; letter-spacing: .04em; }
+@media (max-width: 700px) { .next-chip .lbl { font-size: 17px; } }
+
+/* Home page: no small logo in the header (the big one is right below), and the logo row
+   spans the menu's width so the big logo lines up with the photo and the tile with "Calendar". */
+body:has(.home-top) .header .logo { visibility: hidden; }
+.home-top { width: min(100cqw - var(--gap) * 2, var(--nav-width)); margin-left: calc((100% - min(100cqw - var(--gap) * 2, var(--nav-width))) / 2); }
+.home-top .next-chip { margin-right: 0; }
