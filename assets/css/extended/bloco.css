@@ -207,6 +207,11 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .next-chip .num { font-size: 44px; line-height: .95; }
 .next-chip .time { font-family: var(--body); font-weight: 800; font-size: 15px; margin-top: 6px; text-transform: none; }
 .next-chip:hover { background: var(--gold-hover); }
+/* Right edge lines up with the end of the menu ("Resources"). The menu is wider than the
+   text column (--nav-width vs --main-width), so the tile reaches out by half the difference.
+   100cqw is the page width (body is the container). */
+body { container-type: inline-size; }
+.next-chip { justify-self: end; margin-right: calc((min(100cqw, var(--nav-width) + var(--gap) * 2) - min(100cqw, var(--main-width) + var(--gap) * 2)) / -2); }
 
 @media (max-width: 700px) {
   .home-logo img { height: 120px; }
