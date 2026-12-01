@@ -198,11 +198,11 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .home-logo { margin: 0; line-height: 0; }
 .home-logo img { display: block; height: 200px; width: auto; }
 .home-tagline { margin: 48px 0 8px; font-size: 21px; color: var(--secondary); text-align: center; }
-.home-photo { margin: 0 auto 28px; width: 85%; } /* a little narrower than the text, centred */
+.home-photo { margin: 0 auto 28px; width: 95%; } /* a little narrower than the text, centred */
 
 /* Next session as a tall date tile to the right of the logo */
 /* Top lines up with the x-height of "bloco" (16.5% down the logo), bottom with the foot of "ara". */
-.next-chip { box-sizing: border-box; height: 132px; margin-top: 33px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 92px; padding: 8px 6px; background: var(--gold); color: var(--ink) !important; text-decoration: none; border-radius: 10px; line-height: 1; text-transform: uppercase; font-family: var(--display); font-weight: 700; text-align: center; }
+.next-chip { box-sizing: border-box; height: 150px; margin-top: 33px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 92px; padding: 8px 6px; background: var(--gold); color: var(--ink) !important; text-decoration: none; border-radius: 10px; line-height: 1; text-transform: uppercase; font-family: var(--display); font-weight: 700; text-align: center; }
 .next-chip .lbl { font-size: 12px; letter-spacing: .08em; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
 .next-chip .dow, .next-chip .mon { font-size: 16px; }
 .next-chip .num { font-size: 44px; line-height: .95; }
