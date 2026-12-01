@@ -27,11 +27,11 @@ disableKinds = ["taxonomy", "term", "rss"]
   [[menus.main]]
     name = "Calendar"
     url = "/calendar/"
-    weight = 2
+    weight = 3
   [[menus.main]]
     name = "Resources"
     url = "/resources/"
-    weight = 3
+    weight = 2
 
 [params]
   defaultTheme = "light"

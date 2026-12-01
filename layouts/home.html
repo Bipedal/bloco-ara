@@ -6,10 +6,13 @@
 {{- $place := "" }}{{ $time := "" }}
 {{- with $next }}{{ $place = index (split .location ",") 0 }}{{ $time = .time }}{{ with .end_time }}{{ $time = printf "%s–%s" $time . }}{{ end }}{{ end }}
 {{- $calPage := site.GetPage "/calendar" }}
+{{- $calName := "Calendar" }}{{ range site.Menus.main }}{{ if eq .URL "/calendar/" }}{{ $calName = .Name }}{{ end }}{{ end }}
 <section class="home-top">
   <h1 class="home-logo"><img src="{{ "logo/bloco-ara-blue.svg" | relURL }}" alt="{{ site.Title }}" width="372" height="200"></h1>
   {{- with $next }}
   <a class="next-chip" href="{{ $calPage.RelPermalink }}#{{ printf "event-%s-%s" .date (replace .time ":" "") }}">
+    {{- /* Invisible copy of the menu's "Calendar" link text: sets the tile's width to match it */}}
+    <span class="sizer" aria-hidden="true">{{ $calName }}</span>
     <span class="lbl">Next</span>
     <span class="dow">{{ .day }}</span>
     <span class="num">{{ .daynum }}</span>

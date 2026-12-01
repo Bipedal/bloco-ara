@@ -234,3 +234,7 @@ body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center 
 /* The date tile hangs from the gold line under the header, keeping its own height (167px, 100px
    on phones). (.main padding-top is --gap, .home-top adds 28px.) */
 .next-chip { margin-top: calc(-1 * (var(--gap) + 28px)); border-top-left-radius: 0; border-top-right-radius: 0; }
+/* Exactly as wide as "Calendar" in the menu, which it sits under: an invisible copy of the
+   word in the menu's font sets the width. */
+.next-chip, .next-chip[class] { width: auto; padding-left: 0; padding-right: 0; }
+.next-chip .sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font: 500 17px/1 var(--body); letter-spacing: normal; text-transform: none; white-space: nowrap; }
