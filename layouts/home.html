@@ -25,8 +25,8 @@
 </section>
 
 {{- with .Params.hero_image }}
-{{- $p := partial "banner.html" (dict "path" . "w" 16 "h" 9 "widths" (slice 720 1440) "anchor" ($.Params.hero_crop | default "Smart")) }}
-<figure class="home-photo"><img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) 100vw, 720px"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $.Params.hero_alt }}"></figure>
+{{- $p := partial "banner.html" (dict "path" . "w" 2 "h" 1 "widths" (slice 640 1280) "anchor" ($.Params.hero_crop | default "Smart")) }}
+<figure class="home-photo"><img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="(max-width: 720px) 86vw, 640px"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $.Params.hero_alt }}"></figure>
 {{- end }}
 
 <div class="post-content md-content">{{ .Content }}</div>
