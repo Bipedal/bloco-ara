@@ -50,7 +50,7 @@ collections:
             label: Photo crop
             widget: select
             default: Smart
-            hint: The photo is cropped to 2:1 (twice as wide as it is tall). Automatic picks the most interesting part; choose another if it cuts off something important.
+            hint: The photo is cropped to 3:1 on computers and 2:1 on phones. Automatic picks the most interesting part; choose another if it cuts off something important.
             options:
               - { label: Automatic, value: Smart }
               - { label: Keep the top, value: Top }
