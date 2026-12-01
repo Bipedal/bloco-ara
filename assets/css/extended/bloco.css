@@ -187,8 +187,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
    (57.75% down the logo). */
 .footer.site-foot { --fl: 44px; flex-shrink: 0; max-width: none; margin: 0; padding: 14px 16px; background: var(--blue); display: flex; justify-content: center; align-items: flex-start; gap: 20px; font-size: 17px; line-height: 1.4; }
 .site-foot .foot-logo { display: block; height: var(--fl); width: auto; }
-/* Email in gold on blue (about 6.7:1). Tap area 44px tall. */
-.footer.site-foot a { display: inline-flex; align-items: center; min-height: 44px; margin-top: calc(var(--fl) * .5775 - 22px); padding: 0 4px; color: var(--gold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* Email in gold on blue (about 6.7:1). Tap area 44px tall. Nudged up 1.25px so the text plus
+   its underline, not the line box, is centred on the gap. */
+.footer.site-foot a { display: inline-flex; align-items: center; min-height: 44px; margin-top: calc(var(--fl) * .5775 - 22px - 1.25px); padding: 0 4px; color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .footer.site-foot a:hover { color: #fff; }
 
 /* Home: logo with the description set as one block beneath it */
@@ -207,6 +208,11 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .next-chip .num { font-size: 44px; line-height: .95; }
 .next-chip .time { font-family: var(--body); font-weight: 800; font-size: 15px; margin-top: 6px; text-transform: none; }
 .next-chip:hover { background: var(--gold-hover); }
+/* Right edge lines up with the end of the menu ("Resources"). The menu is wider than the
+   text column (--nav-width vs --main-width), so the tile reaches out by half the difference.
+   100cqw is the page width (body is the container). */
+body { container-type: inline-size; }
+.next-chip { justify-self: end; margin-right: calc((min(100cqw, var(--nav-width) + var(--gap) * 2) - min(100cqw, var(--main-width) + var(--gap) * 2)) / -2); }
 
 @media (max-width: 700px) {
   .home-logo img { height: 120px; }
@@ -224,3 +230,11 @@ body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center 
 
 /* An event linked to from the home page gets a gold outline */
 .event:target { outline: 3px solid var(--gold); outline-offset: 2px; scroll-margin-top: 24px; }
+
+/* The date tile hangs from the gold line under the header, keeping its own height (167px, 100px
+   on phones). (.main padding-top is --gap, .home-top adds 28px.) */
+.next-chip { margin-top: calc(-1 * (var(--gap) + 28px)); border-top-left-radius: 0; border-top-right-radius: 0; }
+/* Exactly as wide as "Calendar" in the menu, which it sits under: an invisible copy of the
+   word in the menu's font sets the width. */
+.next-chip, .next-chip[class] { width: auto; padding-left: 0; padding-right: 0; }
+.next-chip .sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font: 500 17px/1 var(--body); letter-spacing: normal; text-transform: none; white-space: nowrap; }
