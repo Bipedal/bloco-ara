@@ -1,18 +1,5 @@
 {
- "events": [
-  {
-   "title": "Test Date",
-   "kind": "event",
-   "date": "2026-12-02",
-   "day": "Wed",
-   "daynum": 2,
-   "month_short": "Dec",
-   "time": "14:00",
-   "end_time": "18:00",
-   "location": "Creative Places Tipperary Town, Bridge St, Town Lot, Tipperary, E34 XY99, Ireland",
-   "description": ""
-  }
- ],
+ "events": [],
  "months": [
   {
    "label": "December 2026",
@@ -34,12 +21,7 @@
       "date": "2026-12-02",
       "num": 2,
       "in_month": true,
-      "events": [
-       {
-        "title": "Test Date",
-        "kind": "event"
-       }
-      ]
+      "events": []
      },
      {
       "date": "2026-12-03",
