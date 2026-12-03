@@ -4,11 +4,11 @@ title: Info
 
 ### Samba Reggae, a (Very Brief) History
 
-Samba reggae was developed by Afro-Brazilians during the mid '70s in Bahia, Brazil. Previously, in the late 19th century, dark-skinned Brazilians, descendants of enslaved Africans, were crucial to the formation of samba. As the style traveled across Brazil, up to Rio and back to Bahia, it evolved into a style no longer associated with Afro-Brazilians. Despite their role in its origins, they were prohibited from playing at Carnival, or joining the blocos.
+Samba reggae was developed by Afro-Brazilians during the mid-’70s in Bahia, Brazil. Previously, in the late 19th century, dark-skinned Brazilians, descendants of enslaved Africans, were crucial to the formation of samba. As the style traveled across Brazil, up to Rio and back to Bahia, it evolved into a style no longer associated with Afro-Brazilians. Despite their role in its origins, they were prohibited from playing at Carnival or joining the blocos.
 
-Samba reggae was born as an expression of protest and awareness, against oppression under a military dictatorship. A retaking of the music, it's associated with the identity and pride of Afro-Brazilians. Many of the blocos afros are active community groups, engaging in social activism, youth work, human rights, and community building.
+Samba reggae was born as an expression of protest and awareness against oppression under a military dictatorship. A retaking of the music, it's associated with the identity and pride of Afro-Brazilians. Many of the blocos afros are active community groups, engaging in social activism, youth work, human rights, and community building.
 
-<figure><img src="/images/uploads/External/Olodum.jpg" alt="Olodum drummers in Salvador street"><figcaption>Saida do Olodum" by Roberto Viana/AGECOM, CC BY 2.0</figcaption></figure>
+<figure><img src="/images/uploads/External/Olodum.jpg" alt="Olodum drummers in Salvador street"><figcaption>"Saida do Olodum" by Roberto Viana/AGECOM, CC BY 2.0</figcaption></figure>
 
 {{< sources >}}
 
