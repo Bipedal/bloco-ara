@@ -45,6 +45,10 @@ disableKinds = ["taxonomy", "term", "rss"]
   # Our own footer (layouts/_partials/extend_footer.html) replaces the theme's.
   hideFooter = true
   disableScrollToTop = true
+  [params.assets]
+    # Colour of the browser bar on Android phones (Chrome, Samsung Internet).
+    theme_color = "#0B3D91"
+    msapplication_TileColor = "#0B3D91"
   [params.label]
     icon = "/logo/bloco-ara-blue.svg"
     iconHeight = 44
