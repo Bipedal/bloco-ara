@@ -155,7 +155,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   --tertiary: #E4DCC6;       /* lines */
   --content: #0A2A5E;        /* body text */
   --border: #E4DCC6;
-  --main-width: 760px;
 }
 body { font-family: var(--body); font-size: 18px; }
 h1, h2, h3, .home-info h1, .page-header h1, .post-title { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; color: var(--blue); }
@@ -206,11 +205,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .next-chip .num { font-size: 44px; line-height: .95; }
 .next-chip .time { font-family: var(--body); font-weight: 800; font-size: 15px; margin-top: 6px; text-transform: none; }
 .next-chip:hover { background: var(--gold-hover); }
-/* Right edge lines up with the end of the menu ("Resources"). The menu is wider than the
-   text column (--nav-width vs --main-width), so the tile reaches out by half the difference.
-   100cqw is the page width (body is the container). */
+/* Right edge lines up with the end of the text column. 100cqw is the page width (body is the container). */
 body { container-type: inline-size; }
-.next-chip { justify-self: end; margin-right: calc((min(100cqw, var(--nav-width) + var(--gap) * 2) - min(100cqw, var(--main-width) + var(--gap) * 2)) / -2); }
+.next-chip { justify-self: end; }
 
 @media (max-width: 700px) {
   .home-logo img { height: 120px; }
@@ -236,13 +233,15 @@ body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center 
 .next-chip, .next-chip[class] { width: auto; padding-left: 0; padding-right: 0; }
 .next-chip .sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font: 500 17px/1 var(--body); letter-spacing: normal; text-transform: none; white-space: nowrap; }
 
-/* Home photo: as wide as the menu on wider screens (lines up with the header logo and the
-   date tile), edge to edge on phones. */
-.home-photo, .home-photo[class] { width: min(100cqw - var(--gap) * 2, var(--nav-width)); margin: 28px 0 28px calc((100% - min(100cqw - var(--gap) * 2, var(--nav-width))) / 2); }
-.home-photo img { display: block; width: 100%; height: auto; }
+/* Wide photo, added from the editor's "Wide photo" block (layouts/_shortcodes/wide-photo.html).
+   "wide": as wide as the menu on wider screens. "full": edge to edge. Phones: always edge to edge. */
+.wide-photo, .post-content .wide-photo { width: min(100cqw - var(--gap) * 2, var(--nav-width)); margin: 28px 0 28px calc((100% - min(100cqw - var(--gap) * 2, var(--nav-width))) / 2); }
+.wide-photo--full, .post-content .wide-photo--full { width: 100cqw; margin-left: calc((100% - 100cqw) / 2); }
+.wide-photo img, .post-content .wide-photo img { display: block; width: 100%; height: auto; margin: 0; }
+.wide-photo--full img, .post-content .wide-photo--full img { border-radius: 0; }
 @media (max-width: 700px) {
-  .home-photo, .home-photo[class] { width: 100cqw; margin-left: calc((100% - 100cqw) / 2); margin-top: 20px; }
-  .home-photo img { border-radius: 0; }
+  .wide-photo, .post-content .wide-photo { width: 100cqw; margin-left: calc((100% - 100cqw) / 2); margin-top: 20px; }
+  .wide-photo img, .post-content .wide-photo img { border-radius: 0; }
 }
 
 /* Smaller logo and less space above it now the tagline is gone */
@@ -255,8 +254,5 @@ body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center 
 .next-chip .lbl { color: transparent; -webkit-text-stroke: 1px var(--ink); paint-order: stroke; font-size: 21px; letter-spacing: .04em; }
 @media (max-width: 700px) { .next-chip .lbl { font-size: 17px; } }
 
-/* Home page: no small logo in the header (the big one is right below), and the logo row
-   spans the menu's width so the big logo lines up with the photo and the tile with "Calendar". */
+/* Home page: no small logo in the header (the big one is right below). */
 body:has(.home-top) .header .logo { visibility: hidden; }
-.home-top { width: min(100cqw - var(--gap) * 2, var(--nav-width)); margin-left: calc((100% - min(100cqw - var(--gap) * 2, var(--nav-width))) / 2); }
-.home-top .next-chip { margin-right: 0; }

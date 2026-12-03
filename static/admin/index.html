@@ -8,5 +8,36 @@
 </head>
 <body>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script>
+    // "Wide photo" block for Main text fields (Insert > Wide photo).
+    // Saved as a Hugo shortcode; layouts/_shortcodes/wide-photo.html draws it.
+    const attr = (s, name) => (s.match(new RegExp(name + '="([^"]*)"')) || [])[1] || '';
+    CMS.registerEditorComponent({
+      id: 'wide-photo',
+      label: 'Wide photo',
+      icon: 'panorama',
+      fields: [
+        { name: 'src', label: 'Photo', widget: 'image' },
+        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers." },
+        { name: 'size', label: 'Width', widget: 'select', default: 'wide', options: [
+          { label: 'As wide as the menu', value: 'wide' },
+          { label: 'Edge to edge', value: 'full' },
+        ] },
+        { name: 'crop', label: 'Crop', widget: 'select', default: 'Smart', hint: 'The photo is cropped to 3:1 on computers and 2:1 on phones.', options: [
+          { label: 'Automatic', value: 'Smart' },
+          { label: 'Keep the top', value: 'Top' },
+          { label: 'Keep the middle', value: 'Center' },
+          { label: 'Keep the bottom', value: 'Bottom' },
+        ] },
+      ],
+      pattern: /^\{\{< wide-photo ([^\n]*?) >\}\}$/m,
+      fromBlock: (m) => ({ src: attr(m[1], 'src'), alt: attr(m[1], 'alt'), size: attr(m[1], 'size') || 'wide', crop: attr(m[1], 'crop') || 'Smart' }),
+      toBlock: (d) => {
+        const q = (v) => String(v || '').replace(/"/g, "'");
+        return `{{< wide-photo src="${q(d.src)}" alt="${q(d.alt)}" crop="${q(d.crop || 'Smart')}" size="${q(d.size || 'wide')}" >}}`;
+      },
+      toPreview: (d, getAsset) => `<img src="${d.src ? getAsset(d.src) : ''}" alt="${d.alt || ''}" style="width:100%;aspect-ratio:3/1;object-fit:cover">`,
+    });
+  </script>
 </body>
 </html>

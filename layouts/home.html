@@ -23,16 +23,5 @@
   {{- end }}
 </section>
 
-{{- with .Params.hero_image }}
-{{- /* Phones: 2:1, edge to edge. Wider screens: 3:1, as wide as the menu. */}}
-{{- $anchor := $.Params.hero_crop | default "Smart" }}
-{{- $p := partial "banner.html" (dict "path" . "w" 2 "h" 1 "widths" (slice 720 1440) "anchor" $anchor) }}
-{{- $d := partial "banner.html" (dict "path" . "w" 3 "h" 1 "widths" (slice 1024 2048) "anchor" $anchor) }}
-<figure class="home-photo"><picture>
-  {{- with $d.srcset }}<source media="(min-width: 701px)" srcset="{{ . }}" sizes="min(100vw, 1024px)" width="{{ $d.width }}" height="{{ $d.height }}">{{ end }}
-  <img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $.Params.hero_alt }}">
-</picture></figure>
-{{- end }}
-
 <div class="post-content md-content">{{ .Content }}</div>
 {{ end }}
