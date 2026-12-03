@@ -1,0 +1,41 @@
+{{- /*
+  A short list of sources, in small quiet text, added from the editor's "Sources" block.
+  One source per line, fields split by " | ":
+  {{< sources >}}
+  - Who | Title | https://link | Site | Date
+  {{< /sources >}}
+  Any field can be left empty. Shown as: Who, "Title" (linked), Site, Date.
+*/ -}}
+{{- $items := slice -}}
+{{- range split (trim .Inner "\n ") "\n" -}}
+  {{- $line := trim (strings.TrimPrefix "- " (trim . " ")) " " -}}
+  {{- with $line -}}
+    {{- $f := split . "|" -}}
+    {{- $who := trim (index $f 0) " " -}}
+    {{- $title := cond (ge (len $f) 2) (trim (index $f 1) " ") "" -}}
+    {{- $url := cond (ge (len $f) 3) (trim (index $f 2) " ") "" -}}
+    {{- $site := cond (ge (len $f) 4) (trim (index $f 3) " ") "" -}}
+    {{- $date := cond (ge (len $f) 5) (trim (index $f 4) " ") "" -}}
+    {{- $items = $items | append (dict "who" $who "title" $title "url" $url "site" $site "date" $date) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $items }}
+<section class="sources" aria-labelledby="sources-heading">
+  <h2 id="sources-heading">Sources</h2>
+  <ul>
+  {{- range . }}
+    {{- $parts := slice -}}
+    {{- with .who }}{{ $parts = $parts | append (htmlEscape .) }}{{ end -}}
+    {{- $t := "" -}}
+    {{- with .title }}{{ $t = printf "“%s”" (htmlEscape .) }}{{ end -}}
+    {{- if and .url $t }}{{ $t = printf "<a href=\"%s\">%s</a>" (.url | safeURL) $t }}{{ else if .url }}{{ $t = printf "<a href=\"%s\">%s</a>" (.url | safeURL) (htmlEscape .url) }}{{ end -}}
+    {{- with $t }}{{ $parts = $parts | append . }}{{ end -}}
+    {{- with .site }}{{ $parts = $parts | append (htmlEscape .) }}{{ end -}}
+    {{- with .date }}{{ $parts = $parts | append (htmlEscape .) }}{{ end }}
+    {{- $text := delimit $parts ", " -}}
+    {{- $end := cond (or (strings.HasSuffix $text "?”</a>") (strings.HasSuffix $text "!”</a>") (strings.HasSuffix $text ".")) "" "." }}
+    <li>{{ $text | safeHTML }}{{ $end }}</li>
+  {{- end }}
+  </ul>
+</section>
+{{- end }}

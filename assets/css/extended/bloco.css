@@ -256,3 +256,12 @@ body, body.list { background: var(--theme) url("/river/ara-wide-in.svg") center 
 
 /* Home page: no small logo in the header (the big one is right below). */
 body:has(.home-top) .header .logo { visibility: hidden; }
+
+/* Sources, added from the editor's "Sources" block (layouts/_shortcodes/sources.html).
+   Small and quiet, like PaperMod's post meta (14px, muted), with a thin line above. */
+.post-content .sources { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--secondary); font-size: 14px; line-height: 1.5; }
+.post-content .sources h2 { margin: 0 0 8px; font-family: var(--body); font-weight: 800; font-size: 14px; line-height: 1.5; color: var(--secondary); }
+.post-content .sources ul { margin: 0; padding-inline-start: 18px; }
+.post-content .sources li { margin: 0 0 6px; }
+.post-content .sources a { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.post-content .sources a:hover { color: var(--blue); }

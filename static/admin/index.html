@@ -38,6 +38,35 @@
       },
       toPreview: (d, getAsset) => `<img src="${d.src ? getAsset(d.src) : ''}" alt="${d.alt || ''}" style="width:100%;aspect-ratio:3/1;object-fit:cover">`,
     });
+
+    // Sources: a small, quiet list at the end of a page (layouts/_shortcodes/sources.html).
+    // Saved as one line per source, fields split by " | ".
+    const SOURCE_KEYS = ['who', 'title', 'url', 'site', 'date'];
+    CMS.registerEditorComponent({
+      id: 'sources',
+      label: 'Sources',
+      icon: 'format_quote',
+      fields: [
+        { name: 'items', label: 'Sources', label_singular: 'source', widget: 'list', summary: '{{fields.title}}', fields: [
+          { name: 'who', label: 'Author or organisation', widget: 'string', required: false },
+          { name: 'title', label: 'Title of the page or article', widget: 'string', required: false },
+          { name: 'url', label: 'Link', widget: 'string', required: false, hint: 'The full web address, starting https://' },
+          { name: 'site', label: 'Website or publication', widget: 'string', required: false, hint: 'Leave empty if it is the same as the author.' },
+          { name: 'date', label: 'Date', widget: 'string', required: false, hint: 'As written on the page, for example 9 February 2018. Leave empty if there is none.' },
+        ] },
+      ],
+      pattern: /^\{\{< sources >\}\}\n([\s\S]*?)\n?\{\{< \/sources >\}\}$/m,
+      fromBlock: (m) => ({
+        items: (m[1] || '').split('\n').map((l) => l.replace(/^\s*-\s*/, '').trim()).filter(Boolean)
+          .map((l) => { const f = l.split('|').map((v) => v.trim()); return Object.fromEntries(SOURCE_KEYS.map((k, i) => [k, f[i] || ''])); }),
+      }),
+      toBlock: (d) => {
+        const q = (v) => String(v || '').replace(/\|/g, '/').replace(/\n/g, ' ').trim();
+        const lines = (d.items || []).map((s) => `- ${SOURCE_KEYS.map((k) => q(s[k])).join(' | ')}`);
+        return `{{< sources >}}\n${lines.join('\n')}\n{{< /sources >}}`;
+      },
+      toPreview: (d) => `<p><strong>Sources</strong></p><ul>${(d.items || []).map((s) => `<li>${[s.who, s.title, s.site, s.date].filter(Boolean).join(', ')}</li>`).join('')}</ul>`,
+    });
   </script>
 </body>
 </html>
