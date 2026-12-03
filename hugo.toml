@@ -52,3 +52,8 @@ disableKinds = ["taxonomy", "term", "rss"]
   [params.label]
     icon = "/logo/bloco-ara-blue.svg"
     iconHeight = 44
+
+# The editor writes an image with a caption as an HTML <figure>; Hugo drops raw HTML unless this is on.
+# Safe here: only people with access to the GitHub repo can edit content.
+[markup.goldmark.renderer]
+  unsafe = true

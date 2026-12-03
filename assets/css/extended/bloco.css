@@ -284,3 +284,9 @@ body:has(.home-top) .header .logo { visibility: hidden; }
 @media (max-width: 600px) {
   .post-content .side-photo { float: none; width: 100%; margin: 20px 0; }
 }
+
+/* Images added with the editor's built-in Image button. With a caption the editor writes a <figure>. */
+.post-content figure:not([class]) { margin: 28px 0; }
+.post-content figure:not([class]) img { display: block; width: 100%; height: auto; margin: 0; border-radius: 4px; }
+.post-content figure:not([class]) > figcaption { margin: 6px 0 0; color: var(--secondary); font-size: 14px; font-weight: 400; line-height: 1.4; }
+.post-content figure:not([class]) > figcaption a { color: var(--secondary); text-underline-offset: 2px; }
