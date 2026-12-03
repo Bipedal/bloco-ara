@@ -44,19 +44,7 @@ collections:
           - { name: title, label: Page title, widget: hidden, default: Home }
           - { name: intro, label: Intro, widget: text, hint: The headline at the top of the home page. }
           - { name: description, label: Short description, widget: string, hint: Shown in the footer, search results and link previews. }
-          - { name: body, label: Main text, widget: markdown, required: false, hint: Anything you like, shown below the top section. Use headings, lists and links. Leave empty to hide. }
-          - { name: hero_image, label: Main photo, widget: image, required: false }
-          - name: hero_crop
-            label: Photo crop
-            widget: select
-            default: Smart
-            hint: The photo is cropped to 3:1 on computers and 2:1 on phones. Automatic picks the most interesting part; choose another if it cuts off something important.
-            options:
-              - { label: Automatic, value: Smart }
-              - { label: Keep the top, value: Top }
-              - { label: Keep the middle, value: Center }
-              - { label: Keep the bottom, value: Bottom }
-          - { name: hero_alt, label: Photo description, widget: string, required: false, hint: What's in the photo, for people using screen readers. }
+          - { name: body, label: Main text, widget: markdown, required: false, hint: Anything you like, shown below the top section. Use headings, lists and links. Add a photo wider than the text with Insert > Wide photo. Leave empty to hide. }
       - name: info
         label: Info
         file: content/info.md
