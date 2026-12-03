@@ -1,7 +1,7 @@
 ---
 title: Home
-intro: Tipperary Town's samba reggae drumming group.
-description: Samba reggae drumming in Tipperary Town
+intro: Community Percussion in Tipperary Town
+description: Community Percussion in Tipperary Town
 ---
 
 **Bloco Ara is named for the same river as Tipperary Town** (_Tiobraid Árann_, meaning 'well of the Ara'). In Brazil, samba groups are frequently named for the neighborhood/block (bloco) of the players' locality.
