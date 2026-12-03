@@ -8,7 +8,7 @@ Samba reggae was developed by Afro-Brazilians during the mid '70s in Bahia, Braz
 
 Samba reggae was born as an expression of protest and awareness, against oppression under a military dictatorship. A retaking of the music, it's associated with the identity and pride of Afro-Brazilians. Many of the blocos afros are active community groups, engaging in social activism, youth work, human rights, and community building.
 
-{{< figure src="/images/uploads/External/olodum.jpg" alt="Olodum drummers in Salvador street" caption="\"Saida do Olodum\" by Roberto Viana/AGECOM, CC BY 2.0" >}}
+<figure><img src="/images/uploads/External/Olodum.jpg" alt="Olodum drummers in Salvador street"><figcaption>Saida do Olodum" by Roberto Viana/AGECOM, CC BY 2.0</figcaption></figure>
 
 {{< sources >}}
 
