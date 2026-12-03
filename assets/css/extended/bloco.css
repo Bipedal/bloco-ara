@@ -270,3 +270,17 @@ body:has(.home-top) .header .logo { visibility: hidden; }
    so wrapped lines line up with the first line. */
 .main ul:not([class]) { list-style-type: "–  "; }
 .main ul:not([class]) > li::marker { color: var(--secondary); }
+
+/* Side photo, added from the editor's "Side photo" block (layouts/_shortcodes/side-photo.html).
+   Floats right of the text on wider screens; full width on phones. */
+.post-content .side-photo { float: right; width: 40%; margin: 6px 0 12px 24px; }
+.post-content .side-photo img { display: block; width: 100%; height: auto; margin: 0; border-radius: 4px; }
+.post-content .side-photo figcaption { margin: 6px 0 0; font-weight: 400; color: var(--secondary); font-size: 14px; line-height: 1.4; text-align: left; }
+.post-content .side-photo figcaption a { color: var(--secondary); text-underline-offset: 2px; }
+.post-content .side-photo__caption, .post-content .side-photo__credit { display: block; }
+.post-content .side-photo__credit { margin-top: 2px; font-size: 13px; }
+.post-content h2, .post-content h3 { clear: both; }
+.post-content .sources { clear: both; }
+@media (max-width: 600px) {
+  .post-content .side-photo { float: none; width: 100%; margin: 20px 0; }
+}

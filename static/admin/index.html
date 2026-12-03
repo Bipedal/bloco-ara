@@ -39,6 +39,31 @@
       toPreview: (d, getAsset) => `<img src="${d.src ? getAsset(d.src) : ''}" alt="${d.alt || ''}" style="width:100%;aspect-ratio:3/1;object-fit:cover">`,
     });
 
+    // Side photo: sits right of the text on computers, full width on phones (layouts/_shortcodes/side-photo.html).
+    const SIDE_KEYS = ['src', 'alt', 'caption', 'title', 'credit', 'source', 'licence', 'licence_link'];
+    CMS.registerEditorComponent({
+      id: 'side-photo',
+      label: 'Side photo',
+      icon: 'vertical_split',
+      fields: [
+        { name: 'src', label: 'Photo', widget: 'image' },
+        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers." },
+        { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: 'Shown under the photo. Links work: [text](https://...)' },
+        { name: 'title', label: 'Photo title (for the credit)', widget: 'string', required: false, hint: 'As given where you found it, for example Saida do Olodum.' },
+        { name: 'credit', label: 'Photographer or owner', widget: 'string', required: false },
+        { name: 'source', label: 'Where the photo comes from (link)', widget: 'string', required: false },
+        { name: 'licence', label: 'Licence', widget: 'string', required: false, hint: 'For example CC BY 2.0. Leave empty for your own photos.' },
+        { name: 'licence_link', label: 'Licence link', widget: 'string', required: false },
+      ],
+      pattern: /^\{\{< side-photo ([^\n]*?) >\}\}$/m,
+      fromBlock: (m) => Object.fromEntries(SIDE_KEYS.map((k) => [k, attr(m[1], k) || ''])),
+      toBlock: (d) => {
+        const q = (v) => String(v || '').replace(/"/g, "'");
+        return `{{< side-photo ${SIDE_KEYS.map((k) => `${k}="${q(d[k])}"`).join(' ')} >}}`;
+      },
+      toPreview: (d, getAsset) => `<img src="${d.src ? getAsset(d.src) : ''}" alt="${d.alt || ''}" style="float:right;width:40%;margin:0 0 8px 16px">`,
+    });
+
     // Sources: a small, quiet list at the end of a page (layouts/_shortcodes/sources.html).
     // Saved as one line per source, fields split by " | ".
     const SOURCE_KEYS = ['who', 'title', 'url', 'site', 'date'];
