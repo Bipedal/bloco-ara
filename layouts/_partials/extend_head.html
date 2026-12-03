@@ -1,1 +1,6 @@
 <script>document.documentElement.classList.add("js")</script>
+{{- /* Favicons. PaperMod's head.html already links favicon.ico, the 16/32px
+     PNGs, apple-touch-icon.png and safari-pinned-tab.svg from static/.
+     These add the sharp SVG icon and the Android manifest. */}}
+<link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
+<link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
