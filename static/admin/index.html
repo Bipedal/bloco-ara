@@ -20,7 +20,7 @@
     // Empty description, caption and credit fields are filled from the photo's info in Assets.
     // (Older pages may still hold wide-photo / side-photo shortcodes: those still work on the site.)
     const attr = (s, name) => (s.match(new RegExp(name + '="([^"]*)"')) || [])[1] || '';
-    const PHOTO_KEYS = ['src', 'layout', 'alt', 'caption', 'crop'];
+    const PHOTO_KEYS = ['src', 'layout', 'alt', 'caption', 'shape', 'position'];
     const CREDIT_KEYS = ['title', 'credit', 'source', 'licence', 'licence_link'];
     const fromInfo = "Leave empty to use the photo's info from Assets.";
     CMS.registerEditorComponent({
@@ -37,11 +37,22 @@
         ] },
         { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers. " + fromInfo },
         { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: 'Shown under the photo. Links work: [text](https://...). ' + fromInfo },
-        { name: 'crop', label: 'Crop (menu-wide and edge-to-edge only)', widget: 'select', default: 'Smart', hint: 'Those photos are cropped to 3:1 on computers and 2:1 on phones. Tapping a photo always shows all of it.', options: [
-          { label: 'Automatic', value: 'Smart' },
-          { label: 'Keep the top', value: 'Top' },
-          { label: 'Keep the middle', value: 'Center' },
-          { label: 'Keep the bottom', value: 'Bottom' },
+        { name: 'shape', label: 'Shape', widget: 'select', default: 'auto', hint: 'Crop the photo to a shape. Shapes wider than 2:1 become 2:1 on phones. Tapping a photo always shows all of it.', options: [
+          { label: 'Whole photo (menu-wide and edge-to-edge: 3:1)', value: 'auto' },
+          { label: 'Square (1:1)', value: '1:1' },
+          { label: '4:3', value: '4:3' },
+          { label: '3:2', value: '3:2' },
+          { label: '16:9', value: '16:9' },
+          { label: '2:1', value: '2:1' },
+          { label: '3:1', value: '3:1' },
+        ] },
+        { name: 'position', label: 'Part to keep in view when cropped', widget: 'select', default: 'focus', hint: "To pick any spot: in Assets, open the photo, Edit Metadata, then click the Focal Point.", options: [
+          { label: "The photo's Focal Point from Assets (or the middle)", value: 'focus' },
+          { label: 'Top', value: 'top' },
+          { label: 'Middle', value: 'middle' },
+          { label: 'Bottom', value: 'bottom' },
+          { label: 'Left', value: 'left' },
+          { label: 'Right', value: 'right' },
         ] },
         { name: 'credit_info', label: 'Credit', widget: 'object', collapsed: true, required: false, hint: fromInfo, fields: [
           { name: 'title', label: 'Photo title', widget: 'string', required: false, hint: 'As given where you found it, for example Saida do Olodum.' },
@@ -55,19 +66,24 @@
       fromBlock: (m) => ({
         ...Object.fromEntries(PHOTO_KEYS.map((k) => [k, attr(m[1], k)])),
         layout: attr(m[1], 'layout') || 'text',
-        crop: attr(m[1], 'crop') || 'Smart',
+        shape: attr(m[1], 'shape') || 'auto',
+        // Older blocks saved crop="Top|Center|Bottom|Smart".
+        position: attr(m[1], 'position') || { Top: 'top', Center: 'middle', Bottom: 'bottom' }[attr(m[1], 'crop')] || 'focus',
         credit_info: Object.fromEntries(CREDIT_KEYS.map((k) => [k, attr(m[1], k)])),
       }),
       toBlock: (d) => {
         const q = (v) => String(v || '').replace(/"/g, "'");
         const all = { ...d, ...(d.credit_info || {}) };
-        const keys = [...PHOTO_KEYS, ...CREDIT_KEYS].filter((k) => k === 'src' || k === 'layout' || (all[k] && !(k === 'crop' && all[k] === 'Smart')));
+        const keys = [...PHOTO_KEYS, ...CREDIT_KEYS].filter((k) => k === 'src' || k === 'layout' || (all[k] && all[k] !== 'auto' && all[k] !== 'focus'));
         return `{{< photo ${keys.map((k) => `${k}="${q(all[k] || (k === 'layout' ? 'text' : ''))}"`).join(' ')} >}}`;
       },
       toPreview: (d, getAsset) => {
         const src = d.src ? getAsset(d.src) : '';
-        const style = { side: 'float:right;width:40%;margin:0 0 8px 16px', wide: 'width:100%;aspect-ratio:3/1;object-fit:cover', full: 'width:100%;aspect-ratio:3/1;object-fit:cover' }[d.layout] || 'width:100%';
-        return `<img src="${src}" alt="${d.alt || ''}" style="${style}">`;
+        const shape = ((d.shape !== 'auto' && d.shape) || (['wide', 'full'].includes(d.layout) ? '3:1' : '')).replace(':', '/');
+        const pos = { top: '50% 0%', bottom: '50% 100%', left: '0% 50%', right: '100% 50%' }[d.position] || '50% 50%';
+        const crop = shape ? `aspect-ratio:${shape};object-fit:cover;object-position:${pos};` : '';
+        const box = d.layout === 'side' ? 'float:right;width:40%;margin:0 0 8px 16px;' : 'width:100%;';
+        return `<img src="${src}" alt="${d.alt || ''}" style="${box}${crop}">`;
       },
     });
 
