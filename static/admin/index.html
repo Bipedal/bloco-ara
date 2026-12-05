@@ -38,7 +38,8 @@
         { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers. " + fromInfo },
         { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: 'Shown under the photo. Links work: [text](https://...). ' + fromInfo },
         { name: 'shape', label: 'Shape', widget: 'select', default: 'auto', hint: 'Crop the photo to a shape. Shapes wider than 2:1 become 2:1 on phones. Tapping a photo always shows all of it.', options: [
-          { label: 'Whole photo (menu-wide and edge-to-edge: 3:1)', value: 'auto' },
+          { label: 'Whole photo (not cropped)', value: 'auto' },
+          { label: 'Upright (4:5)', value: '4:5' },
           { label: 'Square (1:1)', value: '1:1' },
           { label: '4:3', value: '4:3' },
           { label: '3:2', value: '3:2' },
@@ -77,13 +78,24 @@
         const keys = [...PHOTO_KEYS, ...CREDIT_KEYS].filter((k) => k === 'src' || k === 'layout' || (all[k] && all[k] !== 'auto' && all[k] !== 'focus'));
         return `{{< photo ${keys.map((k) => `${k}="${q(all[k] || (k === 'layout' ? 'text' : ''))}"`).join(' ')} >}}`;
       },
+      // Preview: the same markup and classes as layouts/partials/photo-block.html, so the
+      // site's CSS (/admin/preview.css) draws it as on the site. Credit from Assets isn't shown here.
       toPreview: (d, getAsset) => {
-        const src = d.src ? getAsset(d.src) : '';
-        const shape = ((d.shape !== 'auto' && d.shape) || (['wide', 'full'].includes(d.layout) ? '3:1' : '')).replace(':', '/');
-        const pos = { top: '50% 0%', bottom: '50% 100%', left: '0% 50%', right: '100% 50%' }[d.position] || '50% 50%';
-        const crop = shape ? `aspect-ratio:${shape};object-fit:cover;object-position:${pos};` : '';
-        const box = d.layout === 'side' ? 'float:right;width:40%;margin:0 0 8px 16px;' : 'width:100%;';
-        return `<img src="${src}" alt="${d.alt || ''}" style="${box}${crop}">`;
+        const esc = (v) => String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        const src = (d.src && getAsset(d.src)) || d.src || '';
+        const layout = ['text', 'side', 'wide', 'full'].includes(d.layout) ? d.layout : 'text';
+        const shapes = { '4:5': [4, 5], '1:1': [1, 1], '4:3': [4, 3], '3:2': [3, 2], '16:9': [16, 9], '2:1': [2, 1], '3:1': [3, 1] };
+        const shape = shapes[d.shape] || null;
+        // The preview drops style attributes, so the shape and position go in classes (see PREVIEW_CSS).
+        const cls = { text: 'text-photo', side: 'side-photo', wide: 'wide-photo wide-photo--wide', full: 'wide-photo wide-photo--full' }[layout]
+          + (shape ? ` photo-cropped shape-${shape[0]}-${shape[1]} pos-${d.position && d.position !== 'focus' ? d.position : 'middle'}` : '');
+        const c = d.credit_info || {};
+        const credit = [c.title && `“${esc(c.title)}”`, c.credit && (c.title ? `by ${esc(c.credit)}` : esc(c.credit))].filter(Boolean).join(' ');
+        const line = [credit, esc(c.licence)].filter(Boolean).join(', ');
+        const cap = (d.caption || line)
+          ? `<figcaption>${d.caption ? `<span class="photo-caption-text">${esc(d.caption)}</span>` : ''}${line ? `<span class="photo-credit">Photo: ${line}.</span>` : ''}</figcaption>`
+          : '';
+        return `<figure class="${cls}"><img src="${src}" alt="${esc(d.alt)}">${cap}</figure>`;
       },
     });
 
@@ -115,6 +127,29 @@
       },
       toPreview: (d) => `<p><strong>Sources</strong></p><ul>${(d.items || []).map((s) => `<li>${[s.who, s.title, s.site, s.date].filter(Boolean).join(', ')}</li>`).join('')}</ul>`,
     });
+
+    // Preview pane: the site's own CSS and page structure, so the preview looks like the site.
+    // /admin/preview.css is made by layouts/_partials/extend_head.html.
+    CMS.registerPreviewStyle('/admin/preview.css');
+    const PREVIEW_CSS = `
+      body { min-height: 0; } .main { min-height: 0; }
+      .shape-4-5 { --shape: 4/5; --shape-phone: 4/5; } .shape-1-1 { --shape: 1/1; --shape-phone: 1/1; } .shape-4-3 { --shape: 4/3; --shape-phone: 4/3; }
+      .shape-3-2 { --shape: 3/2; --shape-phone: 3/2; } .shape-16-9 { --shape: 16/9; --shape-phone: 16/9; }
+      .shape-2-1 { --shape: 2/1; --shape-phone: 2/1; } .shape-3-1 { --shape: 3/1; --shape-phone: 2/1; }
+      .pos-top { --pos: 50% 0%; } .pos-bottom { --pos: 50% 100%; } .pos-left { --pos: 0% 50%; }
+      .pos-right { --pos: 100% 50%; } .pos-middle { --pos: 50% 50%; }`;
+    CMS.registerPreviewStyle(PREVIEW_CSS, { raw: true });
+    const h = window.h;
+    const Page = ({ entry, widgetFor }) => h('main', { className: 'main' },
+      h('article', { className: 'post-single' },
+        h('header', { className: 'post-header' }, h('h1', { className: 'post-title' }, entry.getIn(['data', 'title']))),
+        h('div', { className: 'post-content md-content' }, widgetFor('body'))));
+    const Home = ({ widgetFor }) => h('main', { className: 'main' },
+      h('section', { className: 'home-top' },
+        h('h1', { className: 'home-logo' }, h('img', { src: '/logo/bloco-ara-blue.svg', alt: 'Bloco Ara', width: 372, height: 200 }))),
+      h('div', { className: 'post-content md-content' }, widgetFor('body')));
+    CMS.registerPreviewTemplate('home', Home);
+    CMS.registerPreviewTemplate('info', Page);
   </script>
 </body>
 </html>
