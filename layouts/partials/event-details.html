@@ -8,7 +8,7 @@
     <h2 class="display h ed-title">{{ $e.title }}</h2>
     <p class="ed-when">{{ (time.AsTime $e.date).Format "Monday 2 January 2006" }}{{ with $e.time }}, {{ . }}{{ with $e.end_time }} to {{ . }}{{ end }}{{ end }}</p>
     {{- with $e.location }}
-    <p class="ed-where"><a href="https://www.google.com/maps/search/?api=1&amp;query={{ . | urlquery }}">{{ . }}</a></p>
+    <p class="ed-where"><a href="https://www.google.com/maps/search/?api=1&amp;query={{ . | urlquery }}">{{ or $e.place . }}</a></p>
     {{- end }}
     {{- with $e.description }}
     <div class="ed-desc">{{ . | safeHTML }}</div>

@@ -15,7 +15,7 @@
       <span class="visually-hidden">{{ $e.day }} {{ $e.daynum }} {{ $e.month_short }}</span>
       {{- $bits := slice -}}
       {{- with $e.time }}{{ $bits = $bits | append (cond (ne $e.end_time "") (printf "%s–%s" . $e.end_time) .) }}{{ end -}}
-      {{- with $e.location }}{{ $bits = $bits | append . }}{{ end -}}
+      {{- with or $e.place $e.location }}{{ $bits = $bits | append . }}{{ end -}}
       {{ delimit $bits " · " }}
     </div>
     {{- if .full }}{{ with $e.description }}

@@ -117,6 +117,9 @@ def main():
             "time": "" if all_day else start.strftime("%H:%M"),
             "end_time": "" if all_day or end.date() != start.date() else end.strftime("%H:%M"),
             "location": text(ev, "LOCATION"),
+            # Places picked in Google Calendar read "Name, street, town, ...":
+            # the site shows only the name and links the full address to a map.
+            "place": text(ev, "LOCATION").split(",")[0].strip(),
             "description": description_html(text(ev, "DESCRIPTION")),
             "sort": start.isoformat(),
         })
