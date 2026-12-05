@@ -4,3 +4,60 @@
   <img class="foot-logo" src="{{ "logo/bloco-ara-gold.svg" | relURL }}" alt="" width="104" height="56">
   {{- with $s.contact.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
 </footer>
+
+{{- /*
+  Photo viewer: PhotoSwipe 5.4.4 (MIT, https://photoswipe.com), kept in static/js/photoswipe/.
+  Any link marked data-pswp-width (wide and side photos) opens in it. Photos added with the
+  editor's built-in Image button get the same treatment when they aren't already a link.
+  Nothing loads on pages without photos; the viewer itself loads on the first tap.
+  No opening animation. Esc, Back-swipe, Close and tapping the background close it;
+  focus goes back to the photo. Without JavaScript the links open the big photo on its own.
+*/ -}}
+<script type="module">
+const main = document.querySelector('main');
+const plain = main ? [...main.querySelectorAll('.post-content img')].filter((img) => !img.closest('a')) : [];
+for (const img of plain) {
+  const a = document.createElement('a');
+  a.className = 'photo-open';
+  a.href = img.currentSrc || img.src;
+  img.replaceWith(a);
+  a.append(img);
+  const size = () => { a.dataset.pswpWidth = img.naturalWidth; a.dataset.pswpHeight = img.naturalHeight; };
+  if (img.complete && img.naturalWidth) size(); else img.addEventListener('load', size, { once: true });
+}
+if (main && main.querySelector('a[data-pswp-width], a.photo-open')) {
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = '{{ "js/photoswipe/photoswipe.css" | relURL }}';
+  document.head.append(css);
+  const { default: PhotoSwipeLightbox } = await import('{{ "js/photoswipe/photoswipe-lightbox.esm.min.js" | relURL }}');
+  const caption = (el) => { const c = el && el.closest('figure') && el.closest('figure').querySelector('figcaption'); return c ? c.innerHTML : ''; };
+  const lb = new PhotoSwipeLightbox({
+    gallery: 'main',
+    children: 'a.photo-open',
+    pswpModule: () => import('{{ "js/photoswipe/photoswipe.esm.min.js" | relURL }}'),
+    showHideAnimationType: 'none',
+    bgOpacity: 1,
+    close: false,
+    zoom: false,
+    closeTitle: 'Close',
+    arrowPrevTitle: 'Previous photo',
+    arrowNextTitle: 'Next photo',
+    paddingFn: (vp, item) => ({ top: 72, left: 16, right: 16, bottom: caption(item.element) ? 96 : 16 }),
+  });
+  lb.addFilter('itemData', (data) => {
+    const img = data.element && data.element.querySelector('img');
+    if (img && !data.w) { data.w = img.naturalWidth; data.h = img.naturalHeight; }
+    if (img) data.alt = img.alt;
+    return data;
+  });
+  lb.on('uiRegister', () => {
+    const pswp = lb.pswp;
+    pswp.ui.registerElement({ name: 'close-text', order: 20, isButton: true, tagName: 'button', appendTo: 'root', html: 'Close',
+      onInit: (el) => { el.classList.add('photo-close'); el.addEventListener('click', () => pswp.close()); } });
+    pswp.ui.registerElement({ name: 'photo-caption', order: 9, appendTo: 'root',
+      onInit: (el) => { el.classList.add('photo-caption'); pswp.on('change', () => { el.innerHTML = caption(pswp.currSlide.data.element); el.hidden = !el.innerHTML; }); } });
+  });
+  lb.init();
+}
+</script>

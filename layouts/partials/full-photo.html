@@ -1,0 +1,19 @@
+{{- /*
+  The big version of an uploaded photo, for the photo viewer: the whole photo,
+  uncropped, no bigger than 2048px on its long side, as WebP.
+  Context: the path as saved by the editor, e.g. "/images/uploads/x.jpg".
+  Returns a dict: src, width, height (width 0 when the file can't be processed,
+  e.g. an SVG or an outside link; then the viewer is not used for it).
+*/ -}}
+{{- $out := dict "src" (. | relURL) "width" 0 "height" 0 -}}
+{{- if strings.HasPrefix . "/" -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+    {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType -}}
+      {{- $r := .Filter images.AutoOrient -}}
+      {{- $big := $r -}}
+      {{- if or (gt $r.Width 2048) (gt $r.Height 2048) }}{{ $big = $r.Fit "2048x2048 webp" }}{{ else }}{{ $big = $r.Resize (printf "%dx webp" $r.Width) }}{{ end -}}
+      {{- $out = dict "src" $big.RelPermalink "width" $big.Width "height" $big.Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

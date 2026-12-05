@@ -290,3 +290,14 @@ body:has(.home-top) .header .logo { visibility: hidden; }
 .post-content figure:not([class]) img { display: block; width: 100%; height: auto; margin: 0; border-radius: 4px; }
 .post-content figure:not([class]) > figcaption { margin: 6px 0 0; color: var(--secondary); font-size: 14px; font-weight: 400; line-height: 1.4; }
 .post-content figure:not([class]) > figcaption a { color: var(--secondary); text-underline-offset: 2px; }
+
+/* Photo viewer (PhotoSwipe, set up in layouts/_partials/extend_footer.html).
+   Photos that open in it show a magnifier cursor. "body .pswp" outranks photoswipe.css, which loads later. */
+.photo-open { display: block; cursor: zoom-in; }
+body .pswp { --pswp-bg: var(--blue-deep); --pswp-placeholder-bg: var(--blue); --pswp-icon-color: var(--paper); --pswp-icon-color-secondary: var(--blue-deep); }
+body .pswp__counter { position: absolute; top: 12px; left: 16px; margin: 0; height: 44px; font: 500 17px/44px Archivo, sans-serif; color: var(--paper); opacity: 1; text-shadow: none; }
+.pswp .pswp__button.photo-close { position: absolute; top: 12px; right: 12px; z-index: 10; width: auto; height: 44px; margin: 0; overflow: visible; opacity: 1; padding: 0 16px; border: 0; border-radius: 4px; background: var(--gold); color: var(--ink); font: 500 17px/1 Archivo, sans-serif; cursor: pointer; }
+.pswp .photo-caption { position: absolute; left: 0; right: 0; bottom: 0; max-height: 96px; overflow: auto; padding: 10px 16px 14px; color: var(--paper); font: 400 15px/1.4 Archivo, sans-serif; text-align: center; }
+.pswp .photo-caption a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.pswp .pswp__button.photo-close:hover { background: var(--gold-hover); }
+.pswp .photo-caption > span { display: block; }
