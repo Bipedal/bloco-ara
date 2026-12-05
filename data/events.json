@@ -1,5 +1,18 @@
 {
- "events": [],
+ "events": [
+  {
+   "title": "Practice? (Need to confirm with Creative Places)",
+   "kind": "event",
+   "date": "2026-12-09",
+   "day": "Wed",
+   "daynum": 9,
+   "month_short": "Dec",
+   "time": "16:00",
+   "end_time": "20:00",
+   "location": "Creative Places Tipperary Town, Bridge St, Town Lot, Tipperary, E34 XY99, Ireland",
+   "description": ""
+  }
+ ],
  "months": [
   {
    "label": "December 2026",
@@ -65,7 +78,12 @@
       "date": "2026-12-09",
       "num": 9,
       "in_month": true,
-      "events": []
+      "events": [
+       {
+        "title": "Practice? (Need to confirm with Creative Places)",
+        "kind": "event"
+       }
+      ]
      },
      {
       "date": "2026-12-10",
