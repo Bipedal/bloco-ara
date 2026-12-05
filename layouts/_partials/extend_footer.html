@@ -31,7 +31,7 @@ if (main && main.querySelector('a[data-pswp-width], a.photo-open')) {
   css.href = '{{ "js/photoswipe/photoswipe.css" | relURL }}';
   document.head.append(css);
   const { default: PhotoSwipeLightbox } = await import('{{ "js/photoswipe/photoswipe-lightbox.esm.min.js" | relURL }}');
-  const caption = (el) => { const c = el && el.closest('figure') && el.closest('figure').querySelector('figcaption'); return c ? c.innerHTML : ''; };
+  const caption = (el) => { if (!el) return ''; const f = el.closest('figure'); const c = f && f.querySelector('figcaption'); return c ? c.innerHTML : (el.dataset.caption || ''); };
   const lb = new PhotoSwipeLightbox({
     gallery: 'main',
     children: 'a.photo-open',

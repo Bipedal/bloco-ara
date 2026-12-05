@@ -1,0 +1,29 @@
+{{- /*
+  The info kept with an uploaded photo in the editor's Assets view (Sveltia asset metadata,
+  "metadata: true" in static/admin/config.yml). Sveltia saves it next to the repository's files as
+  .sveltia/media/static/images/uploads/<name>.json; hugo.toml mounts .sveltia/media as
+  assets/sveltia-media so it can be read here.
+  Context: the path as saved by the editor, e.g. "/images/uploads/x.jpg".
+  Returns a dict of strings (empty when not set): alt, description, credit (may hold links),
+  title and source (our own extra fields), licence, licence_link.
+*/ -}}
+{{- $out := dict "alt" "" "description" "" "credit" "" "title" "" "source" "" "licence" "" "licence_link" "" -}}
+{{- if strings.HasPrefix . "/" -}}
+  {{- with resources.Get (printf "sveltia-media/static%s.json" .) -}}
+    {{- with . | transform.Unmarshal -}}
+      {{- /* Alt text and description are kept per language: take ours, or else the first one. */ -}}
+      {{- $alt := "" -}}{{- with .alt }}{{ $alt = index . "_default" | default (index . "en") }}{{ if not $alt }}{{ range . }}{{ if not $alt }}{{ $alt = . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+      {{- $desc := "" -}}{{- with .description }}{{ $desc = index . "_default" | default (index . "en") }}{{ if not $desc }}{{ range . }}{{ if not $desc }}{{ $desc = . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+      {{- $out = dict
+        "alt" $alt
+        "description" $desc
+        "credit" (.credit | default "")
+        "title" (or (and .fields (index .fields "title")) "")
+        "source" (or (and .fields (index .fields "source")) (and .source .source.url) "")
+        "licence" (or (and .license .license.name) "")
+        "licence_link" (or (and .license .license.url) "")
+      -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

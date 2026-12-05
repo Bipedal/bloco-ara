@@ -17,6 +17,10 @@ disableKinds = ["taxonomy", "term", "rss"]
   [[module.mounts]]
     source = "static/images"
     target = "assets/images"
+  # Photo info written by the editor's Assets view (layouts/partials/photo-info.html).
+  [[module.mounts]]
+    source = ".sveltia/media"
+    target = "assets/sveltia-media"
 
 
 [menus]

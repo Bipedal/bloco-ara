@@ -1,0 +1,16 @@
+{{- /*
+  The credit line for a photo, in Creative Commons' "title, author, source, licence" style:
+  "Title" (linked to source) by Credit, Licence (linked to licence).
+  Context: dict with title, credit, source, licence, licence_link (plain text), and creditHTML
+  (a credit from the editor's Assets view, which may already hold links).
+  Returns the line as HTML, or "" when there's nothing to credit.
+*/ -}}
+{{- $source := .source -}}
+{{- $bits := slice -}}
+{{- with .title }}{{ $t := printf "“%s”" (htmlEscape .) }}{{ if $source }}{{ $t = printf "<a href=\"%s\">%s</a>" ($source | safeURL) $t }}{{ end }}{{ $bits = $bits | append $t }}{{ end -}}
+{{- $c := "" -}}
+{{- with .credit }}{{ $c = htmlEscape . }}{{ else }}{{ with .creditHTML }}{{ $c = . }}{{ end }}{{ end -}}
+{{- with $c }}{{ $c := . }}{{ if and $source (not $.title) (not (strings.Contains $c "<a")) }}{{ $c = printf "<a href=\"%s\">%s</a>" ($source | safeURL) $c }}{{ end }}{{ $bits = $bits | append (cond (gt (len $bits) 0) (printf "by %s" $c) $c) }}{{ end -}}
+{{- $line := delimit $bits " " -}}
+{{- with .licence }}{{ $l := htmlEscape . }}{{ if $.licence_link }}{{ $l = printf "<a href=\"%s\">%s</a>" ($.licence_link | safeURL) $l }}{{ end }}{{ $line = cond (eq $line "") $l (printf "%s, %s" $line $l) }}{{ end -}}
+{{- return $line -}}
