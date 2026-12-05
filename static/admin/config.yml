@@ -26,6 +26,15 @@ media_libraries:
         quality: 85
         width: 2560
         height: 2560
+  # Photo info (description, credit, source, licence) is kept with each photo:
+  # open Assets, pick a photo, then Edit info. The photo blocks fill it in
+  # wherever the photo is used, unless the block's own field says otherwise.
+  default:
+    config:
+      metadata: true
+      fields:
+        - { name: title, label: "Photo title (for the credit)", widget: string }
+        - { name: source, label: "Where the photo comes from (link)", widget: string }
 
 collections:
   - name: settings

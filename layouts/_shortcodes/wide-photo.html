@@ -5,6 +5,8 @@
   Phones: 2:1, edge to edge. Computers: 3:1.
   Tapping it opens the whole, uncropped photo in the photo viewer (layouts/_partials/extend_footer.html).
   Without JavaScript the link opens the big photo on its own.
+  Photo description and credit come from the photo's info in the editor's Assets view
+  (layouts/partials/photo-info.html); the credit is shown in the photo viewer only.
 */ -}}
 {{- $src := .Get "src" -}}
 {{- $size := .Get "size" | default "wide" -}}
@@ -12,8 +14,12 @@
 {{- $maxw := cond (eq $size "full") 2560 1024 -}}
 {{- $p := partial "banner.html" (dict "path" $src "w" 2 "h" 1 "widths" (slice 720 1440) "anchor" $anchor) -}}
 {{- $f := partial "full-photo.html" $src -}}
+{{- /* Description and credit: from the block, or else from the photo's info in the editor's Assets view. */ -}}
+{{- $i := partial "photo-info.html" $src -}}
+{{- $alt := .Get "alt" | default $i.alt -}}
+{{- $credit := partial "photo-credit.html" (dict "title" $i.title "creditHTML" $i.credit "source" $i.source "licence" $i.licence "licence_link" $i.licence_link) -}}
 {{- $d := partial "banner.html" (dict "path" $src "w" 3 "h" 1 "widths" (cond (eq $size "full") (slice 1280 1920 2560) (slice 1024 2048)) "anchor" $anchor) -}}
-<figure class="wide-photo wide-photo--{{ $size }}">{{ if $f.width }}<a class="photo-open" href="{{ $f.src }}" data-pswp-width="{{ $f.width }}" data-pswp-height="{{ $f.height }}">{{ end }}<picture>
+<figure class="wide-photo wide-photo--{{ $size }}">{{ if $f.width }}<a class="photo-open" href="{{ $f.src }}" data-pswp-width="{{ $f.width }}" data-pswp-height="{{ $f.height }}"{{ with $credit }} data-caption="Photo: {{ . }}."{{ end }}>{{ end }}<picture>
   {{- with $d.srcset }}<source media="(min-width: 701px)" srcset="{{ . }}" sizes="{{ cond (eq $size "full") "100vw" "min(100vw, 1024px)" }}" width="{{ $d.width }}" height="{{ $d.height }}">{{ end }}
-  <img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ .Get "alt" }}">
+  <img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $alt }}">
 </picture>{{ if $f.width }}</a>{{ end }}</figure>

@@ -18,7 +18,7 @@
       icon: 'panorama',
       fields: [
         { name: 'src', label: 'Photo', widget: 'image' },
-        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers." },
+        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers. Leave empty to use the photo's Alternative Text from Assets." },
         { name: 'size', label: 'Width', widget: 'select', default: 'wide', options: [
           { label: 'As wide as the menu', value: 'wide' },
           { label: 'Edge to edge', value: 'full' },
@@ -47,10 +47,10 @@
       icon: 'vertical_split',
       fields: [
         { name: 'src', label: 'Photo', widget: 'image' },
-        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers." },
-        { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: 'Shown under the photo. Links work: [text](https://...)' },
+        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers. Leave empty to use the photo's Alternative Text from Assets." },
+        { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: "Shown under the photo. Links work: [text](https://...). Leave empty to use the photo's Description from Assets." },
         { name: 'title', label: 'Photo title (for the credit)', widget: 'string', required: false, hint: 'As given where you found it, for example Saida do Olodum.' },
-        { name: 'credit', label: 'Photographer or owner', widget: 'string', required: false },
+        { name: 'credit', label: 'Photographer or owner', widget: 'string', required: false, hint: "Leave the credit fields empty to use the photo's info from Assets." },
         { name: 'source', label: 'Where the photo comes from (link)', widget: 'string', required: false },
         { name: 'licence', label: 'Licence', widget: 'string', required: false, hint: 'For example CC BY 2.0. Leave empty for your own photos.' },
         { name: 'licence_link', label: 'Licence link', widget: 'string', required: false },
