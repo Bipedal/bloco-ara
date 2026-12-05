@@ -12,6 +12,19 @@
    "location": "Creative Places Tipperary Town, Bridge St, Town Lot, Tipperary, E34 XY99, Ireland",
    "place": "Creative Places Tipperary Town",
    "description": "Need to confirm date with Creative Places.&nbsp;&nbsp;<br>First practice just to get a feel for things, talk about the future of the group, etc.<br>I will be in the space the whole time, but feel free to drop in whenever you like."
+  },
+  {
+   "title": "Practice?",
+   "kind": "practice",
+   "date": "2026-12-11",
+   "day": "Fri",
+   "daynum": 11,
+   "month_short": "Dec",
+   "time": "16:00",
+   "end_time": "20:00",
+   "location": "Creative Places Tipperary Town, Bridge St, Town Lot, Tipperary, E34 XY99, Ireland",
+   "place": "Creative Places Tipperary Town",
+   "description": "Need to confirm building access with Creative Places.Another relaxed practice, just to get a feel for things. Come any time during the block!"
   }
  ],
  "months": [
@@ -97,7 +110,13 @@
       "date": "2026-12-11",
       "num": 11,
       "in_month": true,
-      "events": []
+      "events": [
+       {
+        "title": "Practice?",
+        "kind": "practice",
+        "id": "event-2026-12-11-1600"
+       }
+      ]
      },
      {
       "date": "2026-12-12",
