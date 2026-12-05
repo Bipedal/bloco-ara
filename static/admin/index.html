@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Site editor</title>
+  <style>
+    /* Let the editor's pop-up windows (e.g. a photo's Edit Metadata in Assets) grow to the
+       screen height instead of stopping at 600px and scrolling. They still shrink to fit
+       their content. Uses Sveltia UI's own size setting. */
+    :root { --sui-dialog-content-max-height: calc(100dvh - 32px); }
+  </style>
 </head>
 <body>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
