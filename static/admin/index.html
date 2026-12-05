@@ -23,6 +23,19 @@
     const PHOTO_KEYS = ['src', 'layout', 'alt', 'caption', 'shape', 'position'];
     const CREDIT_KEYS = ['title', 'credit', 'source', 'licence', 'licence_link'];
     const fromInfo = "Leave empty to use the photo's info from Assets.";
+    // Focal points from Assets, published by the site as /admin/photo-info.json (layouts/_partials/extend_head.html),
+    // so the preview can crop like the site. A focal point set just now shows after the next deploy.
+    let PHOTO_INFO = {};
+    fetch('/admin/photo-info.json').then((r) => (r.ok ? r.json() : {})).then((j) => { PHOTO_INFO = j || {}; }).catch(() => {});
+    const posClass = (d) => {
+      if (d.position && d.position !== 'focus') return `pos-${d.position}`;
+      let path = d.src || '';
+      try { path = decodeURI(path); } catch (e) { /* keep as is */ }
+      const m = ((PHOTO_INFO[path] || {}).focus || '').match(/^([\d.]+)% ([\d.]+)%$/);
+      if (!m) return 'pos-middle';
+      const r5 = (v) => Math.min(100, Math.max(0, Math.round(Number(v) / 5) * 5));
+      return `pos-focus fx-${r5(m[1])} fy-${r5(m[2])}`;
+    };
     CMS.registerEditorComponent({
       id: 'photo',
       label: 'Photo',
@@ -88,7 +101,7 @@
         const shape = shapes[d.shape] || null;
         // The preview drops style attributes, so the shape and position go in classes (see PREVIEW_CSS).
         const cls = { text: 'text-photo', side: 'side-photo', wide: 'wide-photo wide-photo--wide', full: 'wide-photo wide-photo--full' }[layout]
-          + (shape ? ` photo-cropped shape-${shape[0]}-${shape[1]} pos-${d.position && d.position !== 'focus' ? d.position : 'middle'}` : '');
+          + (shape ? ` photo-cropped shape-${shape[0]}-${shape[1]} ${posClass(d)}` : '');
         const c = d.credit_info || {};
         const credit = [c.title && `“${esc(c.title)}”`, c.credit && (c.title ? `by ${esc(c.credit)}` : esc(c.credit))].filter(Boolean).join(' ');
         const line = [credit, esc(c.licence)].filter(Boolean).join(', ');
@@ -137,7 +150,9 @@
       .shape-3-2 { --shape: 3/2; --shape-phone: 3/2; } .shape-16-9 { --shape: 16/9; --shape-phone: 16/9; }
       .shape-2-1 { --shape: 2/1; --shape-phone: 2/1; } .shape-3-1 { --shape: 3/1; --shape-phone: 2/1; }
       .pos-top { --pos: 50% 0%; } .pos-bottom { --pos: 50% 100%; } .pos-left { --pos: 0% 50%; }
-      .pos-right { --pos: 100% 50%; } .pos-middle { --pos: 50% 50%; }`;
+      .pos-right { --pos: 100% 50%; } .pos-middle { --pos: 50% 50%; }
+      .pos-focus { --pos: var(--fx, 50%) var(--fy, 50%); }
+      ${Array.from({ length: 21 }, (_, i) => `.fx-${i * 5} { --fx: ${i * 5}%; } .fy-${i * 5} { --fy: ${i * 5}%; }`).join(' ')}`;
     CMS.registerPreviewStyle(PREVIEW_CSS, { raw: true });
     const h = window.h;
     const Page = ({ entry, widgetFor }) => h('main', { className: 'main' },

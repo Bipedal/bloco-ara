@@ -12,3 +12,14 @@
   {{- $css := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") $common (resources.Get "css/core/zmedia.css") $extended | resources.Concat "admin/preview.css" }}
   {{- $_ := $css.RelPermalink }}
 {{- end }}
+{{- /* The editor's preview can't read a photo's info from Assets, so publish the focal points as
+     /admin/photo-info.json: { "/images/uploads/x.jpg": { "focus": "30% 40%" } }. */}}
+{{- if .IsHome }}
+  {{- $info := dict }}
+  {{- range resources.Match "sveltia-media/**.json" }}
+    {{- $path := strings.TrimSuffix ".json" (strings.TrimPrefix "/sveltia-media/static" .Name) }}
+    {{- $path = strings.TrimPrefix "/static" $path }}
+    {{- with partial "photo-info.html" $path }}{{ with .focus }}{{ $info = merge $info (dict $path (dict "focus" .)) }}{{ end }}{{ end }}
+  {{- end }}
+  {{- $_ := (resources.FromString "admin/photo-info.json" (jsonify $info)).RelPermalink }}
+{{- end }}
