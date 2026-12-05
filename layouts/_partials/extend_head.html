@@ -4,3 +4,11 @@
      These add the sharp SVG icon and the Android manifest. */}}
 <link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
 <link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
+{{- /* The editor's preview pane (static/admin/index.html, CMS.registerPreviewStyle) loads the site's
+     look from /admin/preview.css: the same CSS as the site, at a fixed address. Made once, on the home page. */}}
+{{- if .IsHome }}
+  {{- $common := resources.Match "css/common/*.css" | resources.Concat "admin/preview-common.css" }}
+  {{- $extended := resources.Match "css/extended/*.css" | resources.Concat "admin/preview-extended.css" }}
+  {{- $css := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") $common (resources.Get "css/core/zmedia.css") $extended | resources.Concat "admin/preview.css" }}
+  {{- $_ := $css.RelPermalink }}
+{{- end }}

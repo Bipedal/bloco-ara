@@ -4,4 +4,4 @@
   {{< wide-photo src="/images/uploads/x.jpg" alt="..." crop="Smart" size="wide" >}}
   size: "wide" = as wide as the menu on computers; "full" = edge to edge on every screen.
 */ -}}
-{{- partial "photo-block.html" (merge .Params (dict "layout" (cond (eq (.Get "size") "full") "full" "wide"))) -}}
+{{- partial "photo-block.html" (merge (dict "shape" "3:1") .Params (dict "layout" (cond (eq (.Get "size") "full") "full" "wide"))) -}}
