@@ -11,12 +11,14 @@ import calendar
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
 import icalendar
+import nh3
 import recurring_ical_events
 import yaml
 
@@ -49,6 +51,28 @@ def as_local(value, end=False):
     # A plain date: an all-day event. DTEND is exclusive, so step back a day.
     day = value - dt.timedelta(days=1) if end else value
     return dt.datetime(day.year, day.month, day.day, tzinfo=TZ), True
+
+
+# Google Calendar's "Description" box allows bold, italic, lists and links, and
+# its iCal feed passes them on as HTML. Keep only those; drop everything else.
+DESC_TAGS = {"a", "b", "strong", "i", "em", "u", "br", "p", "ul", "ol", "li"}
+
+
+# Every event is a practice unless its Google Calendar description has the tag
+# #performance in it (any case). The tag itself isn't shown on the site.
+PERFORMANCE_TAG = re.compile(r"#performance\b", re.I)
+
+
+def description_html(raw):
+    """Safe HTML for an event description; plain-text line breaks become <br>."""
+    raw = PERFORMANCE_TAG.sub("", raw).strip()
+    if not raw:
+        return ""
+    if "<" not in raw:
+        raw = raw.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>")
+    html = nh3.clean(raw, tags=DESC_TAGS, attributes={"a": {"href"}},
+                     link_rel="noopener", url_schemes={"http", "https", "mailto", "tel"})
+    return re.sub(r"^(\s*<br>)+|(<br>\s*)+$", "", html.strip()).strip()
 
 
 def text(component, key):
@@ -85,7 +109,7 @@ def main():
         title = text(ev, "SUMMARY") or "Event"
         events.append({
             "title": title,
-            "kind": "rehearsal" if "rehearsal" in title.lower() else "event",
+            "kind": "performance" if PERFORMANCE_TAG.search(text(ev, "DESCRIPTION")) else "practice",
             "date": start.strftime("%Y-%m-%d"),
             "day": start.strftime("%a"),
             "daynum": start.day,
@@ -93,7 +117,7 @@ def main():
             "time": "" if all_day else start.strftime("%H:%M"),
             "end_time": "" if all_day or end.date() != start.date() else end.strftime("%H:%M"),
             "location": text(ev, "LOCATION"),
-            "description": text(ev, "DESCRIPTION"),
+            "description": description_html(text(ev, "DESCRIPTION")),
             "sort": start.isoformat(),
         })
     events.sort(key=lambda e: (e["sort"], e["title"]))
@@ -101,7 +125,10 @@ def main():
     # Month grids: this month through the month of the last event (capped).
     by_date = {}
     for e in events:
-        by_date.setdefault(e["date"], []).append({"title": e["title"], "kind": e["kind"]})
+        by_date.setdefault(e["date"], []).append({
+            "title": e["title"], "kind": e["kind"],
+            "id": "event-%s-%s" % (e["date"], e["time"].replace(":", "")),
+        })
     last = dt.date.fromisoformat(events[-1]["date"]) if events else today
     months = []
     y, m = today.year, today.month

@@ -1,0 +1,19 @@
+{{- /* Everything about one event, shown in the calendar page's dialog.
+   Kept in a <template> so it costs nothing until opened. */ -}}
+{{- $e := . -}}
+{{- $id := printf "event-%s-%s" $e.date (replace $e.time ":" "") -}}
+<template id="details-{{ $id }}">
+  <article class="ed-event {{ $e.kind }}">
+    <p class="ed-kind">{{ cond (eq $e.kind "practice") "Practice" "Performance" }}</p>
+    <h2 class="display h ed-title">{{ $e.title }}</h2>
+    <dl class="ed-facts">
+      <div><dt>When</dt><dd>{{ (time.AsTime $e.date).Format "Monday 2 January 2006" }}{{ with $e.time }}<br>{{ . }}{{ with $e.end_time }} to {{ . }}{{ end }}{{ end }}</dd></div>
+      {{- with $e.location }}
+      <div><dt>Where</dt><dd>{{ . }}<br><a href="https://www.google.com/maps/search/?api=1&amp;query={{ . | urlquery }}">Open in Google Maps</a></dd></div>
+      {{- end }}
+    </dl>
+    {{- with $e.description }}
+    <div class="ed-desc">{{ . | safeHTML }}</div>
+    {{- end }}
+  </article>
+</template>

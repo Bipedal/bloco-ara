@@ -37,7 +37,7 @@ jobs:
 
       - name: Read Google Calendar
         run: |
-          pip install --quiet icalendar recurring-ical-events pyyaml
+          pip install --quiet icalendar recurring-ical-events pyyaml nh3
           python scripts/fetch_calendar.py
 
       # Saving the event list when it changes keeps the repo active, so

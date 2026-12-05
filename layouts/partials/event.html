@@ -1,13 +1,16 @@
-{{- /* One event card. Context: dict "e" (event) "full" (show description). */ -}}
+{{- /* One event card. Context: dict "e" (event) "full" (show description).
+   The title links to the card itself; on the calendar page JavaScript opens the
+   event's details (layouts/partials/event-details.html) in a dialog instead. */ -}}
 {{- $e := .e -}}
-<li class="event {{ $e.kind }}" id="{{ printf "event-%s-%s" $e.date (replace $e.time ":" "") }}">
+{{- $id := printf "event-%s-%s" $e.date (replace $e.time ":" "") -}}
+<li class="event {{ $e.kind }}" id="{{ $id }}">
   <div class="event-date" aria-hidden="true">
     <span class="dow">{{ $e.day }}</span>
     <span class="num">{{ $e.daynum }}</span>
     <span class="mon">{{ $e.month_short }}</span>
   </div>
   <div class="event-body">
-    <div class="event-title">{{ $e.title }}</div>
+    <a class="event-title event-open" href="#{{ $id }}" data-event="{{ $id }}">{{ $e.title }}</a>
     <div class="event-meta">
       <span class="visually-hidden">{{ $e.day }} {{ $e.daynum }} {{ $e.month_short }}</span>
       {{- $bits := slice -}}
@@ -16,7 +19,7 @@
       {{ delimit $bits " · " }}
     </div>
     {{- if .full }}{{ with $e.description }}
-    <p class="event-desc">{{ . | plainify | truncate 280 }}</p>
+    <p class="event-desc">{{ . | replaceRE "<br\\s*/?>" " " | plainify | htmlUnescape | truncate 140 }}</p>
     {{- end }}{{ end }}
   </div>
 </li>

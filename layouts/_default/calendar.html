@@ -40,10 +40,14 @@
           {{- $cls := slice "day" }}
           {{- if not $d.in_month }}{{ $cls = $cls | append "out" }}{{ end }}
           {{- if eq $d.date $today }}{{ $cls = $cls | append "today" }}{{ end }}
-          {{- with $d.events }}{{ $kinds := apply . "index" "." "kind" }}{{ if in $kinds "event" }}{{ $cls = $cls | append "has-event" }}{{ else }}{{ $cls = $cls | append "has-rehearsal" }}{{ end }}{{ end }}
+          {{- with $d.events }}{{ $kinds := apply . "index" "." "kind" }}{{ if in $kinds "performance" }}{{ $cls = $cls | append "has-performance" }}{{ else }}{{ $cls = $cls | append "has-practice" }}{{ end }}{{ end }}
           <div class="{{ delimit $cls " " }}">
+            {{- with $d.events }}
+            <a class="n day-open" href="#{{ (index . 0).id }}" data-event="{{ delimit (apply . "index" "." "id") " " }}" aria-label="{{ (time.AsTime $d.date).Format "Monday 2 January" }}: {{ delimit (apply . "index" "." "title") ", " }}">{{ $d.num }}</a>
+            {{- range . }}<a class="chip {{ .kind }} event-open" href="#{{ .id }}" data-event="{{ .id }}">{{ .title }}</a>{{ end }}
+            {{- else }}
             <span class="n">{{ $d.num }}</span>
-            {{- range $d.events }}<span class="chip {{ .kind }}">{{ .title }}</span>{{ end }}
+            {{- end }}
           </div>
           {{- end }}{{ end }}
         </div>
@@ -52,7 +56,7 @@
       {{- if $cal.months }}
       <div class="legend">
         <span><span class="key"></span>Performance</span>
-        <span><span class="key rehearsal"></span>Rehearsal</span>
+        <span><span class="key practice"></span>Practice</span>
       </div>
       {{- end }}
     </div>
@@ -69,6 +73,13 @@
     </div>
   </div>
 </div>
+
+{{- /* Event details dialog. Without JavaScript the links above just jump to the event in the list. */}}
+<dialog class="event-dialog" aria-labelledby="ed-heading" closedby="any">
+  <div class="ed-bar"><button type="button" class="ed-close">Close</button></div>
+  <div class="ed-body"></div>
+</dialog>
+{{- range $upcoming }}{{ partial "event-details.html" . }}{{ end }}
 
 <script>
 (function () {
@@ -108,6 +119,28 @@
     });
   });
   if (months.length) show();
+})();
+(function () {
+  // Open an event's details in a dialog. Esc, Close and a tap outside close it,
+  // and focus goes back to the link that opened it (native <dialog> behaviour).
+  var dlg = document.querySelector(".event-dialog");
+  if (!dlg || !dlg.showModal) return;
+  var body = dlg.querySelector(".ed-body");
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-event]");
+    if (!a) return;
+    var tpls = a.dataset.event.split(" ").map(function (id) { return document.getElementById("details-" + id); }).filter(Boolean);
+    if (!tpls.length) return;
+    ev.preventDefault();
+    body.replaceChildren();
+    tpls.forEach(function (t) { body.append(t.content.cloneNode(true)); });
+    var h = body.querySelector(".ed-title");
+    h.id = "ed-heading";
+    dlg.showModal();
+    body.scrollTop = 0;
+  });
+  dlg.querySelector(".ed-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
 })();
 </script>
 {{ end }}
