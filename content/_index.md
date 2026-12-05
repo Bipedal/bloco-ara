@@ -12,4 +12,4 @@ description: Community Percussion in Tipperary Town
 
 **Everyone is welcome**, whether you can play or not and whether you want to perform or not. There's no formal structure, so you can come as often or rarely as you like. Whether it's every week or once a year, we'd love to see you!
 
-{{< photo src="/images/uploads/Practices/_DSC8680.jpg" layout="text" caption="First Practice at Creative Places" shape="4:5" >}}
+{{< photo src="/images/uploads/Practices/_DSC8680.jpg" layout="text" caption="First Practice at Creative Places" shape="1:1" >}}
