@@ -1,33 +1,6 @@
 {{- /*
-  A photo beside the text, added from the editor's "Side photo" block.
-  Put it just before the paragraph it should sit beside; the text wraps round it.
+  Older "Side photo" block, kept so pages that still use it keep working. New photos use the
+  "Photo" block (layouts/_shortcodes/photo.html) with layout "side".
   {{< side-photo src="/images/uploads/x.jpg" alt="..." caption="..." title="..." credit="..." source="https://..." licence="CC BY 2.0" licence_link="https://..." >}}
-  Computers and tablets: right of the text, 40% of the text width. Phones: full width.
-  Tapping the photo opens it big in the photo viewer (layouts/_partials/extend_footer.html).
-  Caption can hold links ([text](https://...)). The credit line follows Creative Commons'
-  "title, author, source, licence" style: Photo: "Title" (linked to source) by Credit, Licence (linked).
-  Empty fields are filled from the photo's info in the editor's Assets view (layouts/partials/photo-info.html):
-  description from Alternative Text, caption from Description, and the credit details.
 */ -}}
-{{- $p := partial "photo.html" (.Get "src") -}}
-{{- $f := partial "full-photo.html" (.Get "src") -}}
-{{- /* Each detail comes from the block, or else from the photo's info in the editor's Assets view. */ -}}
-{{- $i := partial "photo-info.html" (.Get "src") -}}
-{{- $line := partial "photo-credit.html" (dict
-  "title" (.Get "title" | default $i.title)
-  "credit" (.Get "credit")
-  "creditHTML" (cond (eq (.Get "credit") "") $i.credit "")
-  "source" (.Get "source" | default $i.source)
-  "licence" (.Get "licence" | default $i.licence)
-  "licence_link" (.Get "licence_link" | default $i.licence_link)) -}}
-{{- $caption := .Get "caption" | default $i.description -}}
-{{- $alt := .Get "alt" | default $i.alt -}}
-<figure class="side-photo">
-  {{ if $f.width }}<a class="photo-open" href="{{ $f.src }}" data-pswp-width="{{ $f.width }}" data-pswp-height="{{ $f.height }}">{{ end }}<img src="{{ $p.mid }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="(min-width: 601px) 300px, 100vw"{{ end }}{{ with $p.width }} width="{{ . }}" height="{{ $p.height }}"{{ end }} alt="{{ $alt }}" loading="lazy">{{ if $f.width }}</a>{{ end }}
-  {{- if or $caption $line }}
-  <figcaption>
-    {{- with $caption }}<span class="side-photo__caption">{{ . | markdownify }}</span>{{ end -}}
-    {{- with $line }}<span class="side-photo__credit">Photo: {{ . | safeHTML }}.</span>{{ end -}}
-  </figcaption>
-  {{- end }}
-</figure>
+{{- partial "photo-block.html" (merge .Params (dict "layout" "side")) -}}

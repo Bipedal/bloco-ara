@@ -66,13 +66,13 @@ collections:
           - { name: title, label: Page title, widget: hidden, default: Home }
           - { name: intro, label: Intro, widget: text, hint: The headline at the top of the home page. }
           - { name: description, label: Short description, widget: string, hint: Shown in the footer, search results and link previews. }
-          - { name: body, label: Main text, widget: markdown, required: false, hint: Anything you like, shown below the top section. Use headings, lists and links. Add a photo wider than the text with Insert > Wide photo. Leave empty to hide. }
+          - { name: body, label: Main text, widget: markdown, required: false, editor_components: [photo, sources], hint: Anything you like, shown below the top section. Use headings, lists and links. Add photos with Insert > Photo. Leave empty to hide. }
       - name: info
         label: Info
         file: content/info.md
         fields:
           - { name: title, label: Page title, widget: string }
-          - { name: body, label: Page content, widget: markdown, required: false }
+          - { name: body, label: Page content, widget: markdown, required: false, editor_components: [photo, sources], hint: Add photos with Insert > Photo. }
       - name: resources
         label: Resources
         file: content/resources.md

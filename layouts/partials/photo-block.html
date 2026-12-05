@@ -1,0 +1,55 @@
+{{- /*
+  One photo in the page text, drawn by the editor's "Photo" block (layouts/_shortcodes/photo.html)
+  and the older Wide photo / Side photo blocks.
+  Context: dict of the block's fields: src, layout, alt, caption, crop, title, credit, source,
+  licence, licence_link.
+  layout:
+    "text" (default)  as wide as the text.
+    "side"            right of the text, 40% of its width, on computers and tablets; full width on phones.
+    "wide"            as wide as the menu on computers; edge to edge on phones. Cropped 3:1 (2:1 phones).
+    "full"            edge to edge on every screen. Cropped 3:1 (2:1 phones).
+  crop (wide and full only): Smart, Top, Center or Bottom.
+  Empty fields are filled from the photo's info in the editor's Assets view
+  (layouts/partials/photo-info.html): description from Alternative Text, caption from
+  Description, and the credit details.
+  Tapping the photo opens the whole, uncropped photo in the photo viewer
+  (layouts/_partials/extend_footer.html); without JavaScript the link opens the big photo on its own.
+*/ -}}
+{{- $src := .src | default "" -}}
+{{- $layout := .layout | default "text" -}}
+{{- if not (in (slice "text" "side" "wide" "full") $layout) }}{{ $layout = "text" }}{{ end -}}
+{{- $i := partial "photo-info.html" $src -}}
+{{- $f := partial "full-photo.html" $src -}}
+{{- $alt := .alt | default $i.alt -}}
+{{- $caption := .caption | default $i.description -}}
+{{- $credit := partial "photo-credit.html" (dict
+  "title" (.title | default $i.title)
+  "credit" (.credit | default "")
+  "creditHTML" (cond (eq (.credit | default "") "") $i.credit "")
+  "source" (.source | default $i.source)
+  "licence" (.licence | default $i.licence)
+  "licence_link" (.licence_link | default $i.licence_link)) -}}
+{{- $open := "" -}}
+{{- if $f.width }}{{ $open = printf "<a class=\"photo-open\" href=\"%s\" data-pswp-width=\"%d\" data-pswp-height=\"%d\">" $f.src $f.width $f.height }}{{ end -}}
+{{- $close := cond (ne $open "") "</a>" "" -}}
+{{- if in (slice "wide" "full") $layout -}}
+  {{- $anchor := .crop | default "Smart" -}}
+  {{- $p := partial "banner.html" (dict "path" $src "w" 2 "h" 1 "widths" (slice 720 1440) "anchor" $anchor) -}}
+  {{- $d := partial "banner.html" (dict "path" $src "w" 3 "h" 1 "widths" (cond (eq $layout "full") (slice 1280 1920 2560) (slice 1024 2048)) "anchor" $anchor) -}}
+<figure class="wide-photo wide-photo--{{ $layout }}">{{ $open | safeHTML }}<picture>
+  {{- with $d.srcset }}<source media="(min-width: 701px)" srcset="{{ . }}" sizes="{{ cond (eq $layout "full") "100vw" "min(100vw, 1024px)" }}" width="{{ $d.width }}" height="{{ $d.height }}">{{ end }}
+  <img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $alt }}">
+</picture>{{ $close | safeHTML }}
+{{- else -}}
+  {{- $p := partial "photo.html" $src -}}
+  {{- $sizes := cond (eq $layout "side") "(min-width: 601px) 300px, 100vw" "(min-width: 768px) 720px, 100vw" -}}
+<figure class="{{ cond (eq $layout "side") "side-photo" "text-photo" }}">
+  {{ $open | safeHTML }}<img src="{{ $p.mid }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }}{{ with $p.width }} width="{{ . }}" height="{{ $p.height }}"{{ end }} alt="{{ $alt }}" loading="lazy">{{ $close | safeHTML }}
+{{- end }}
+  {{- if or $caption $credit }}
+  <figcaption>
+    {{- with $caption }}<span class="photo-caption-text">{{ . | markdownify }}</span>{{ end -}}
+    {{- with $credit }}<span class="photo-credit">Photo: {{ . | safeHTML }}.</span>{{ end -}}
+  </figcaption>
+  {{- end }}
+</figure>

@@ -9,59 +9,60 @@
 <body>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
   <script>
-    // "Wide photo" block for Main text fields (Insert > Wide photo).
-    // Saved as a Hugo shortcode; layouts/_shortcodes/wide-photo.html draws it.
+    // "Photo" block (Insert > Photo): one block for every photo in the page text.
+    // Saved as a Hugo shortcode; layouts/partials/photo-block.html draws it.
+    // Empty description, caption and credit fields are filled from the photo's info in Assets.
+    // (Older pages may still hold wide-photo / side-photo shortcodes: those still work on the site.)
     const attr = (s, name) => (s.match(new RegExp(name + '="([^"]*)"')) || [])[1] || '';
+    const PHOTO_KEYS = ['src', 'layout', 'alt', 'caption', 'crop'];
+    const CREDIT_KEYS = ['title', 'credit', 'source', 'licence', 'licence_link'];
+    const fromInfo = "Leave empty to use the photo's info from Assets.";
     CMS.registerEditorComponent({
-      id: 'wide-photo',
-      label: 'Wide photo',
-      icon: 'panorama',
+      id: 'photo',
+      label: 'Photo',
+      icon: 'image',
       fields: [
         { name: 'src', label: 'Photo', widget: 'image' },
-        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers. Leave empty to use the photo's Alternative Text from Assets." },
-        { name: 'size', label: 'Width', widget: 'select', default: 'wide', options: [
+        { name: 'layout', label: 'Size and place', widget: 'select', default: 'text', options: [
+          { label: 'As wide as the text', value: 'text' },
+          { label: 'Beside the text (on the right)', value: 'side' },
           { label: 'As wide as the menu', value: 'wide' },
           { label: 'Edge to edge', value: 'full' },
         ] },
-        { name: 'crop', label: 'Crop', widget: 'select', default: 'Smart', hint: 'The photo is cropped to 3:1 on computers and 2:1 on phones.', options: [
+        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers. " + fromInfo },
+        { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: 'Shown under the photo. Links work: [text](https://...). ' + fromInfo },
+        { name: 'crop', label: 'Crop (menu-wide and edge-to-edge only)', widget: 'select', default: 'Smart', hint: 'Those photos are cropped to 3:1 on computers and 2:1 on phones. Tapping a photo always shows all of it.', options: [
           { label: 'Automatic', value: 'Smart' },
           { label: 'Keep the top', value: 'Top' },
           { label: 'Keep the middle', value: 'Center' },
           { label: 'Keep the bottom', value: 'Bottom' },
         ] },
+        { name: 'credit_info', label: 'Credit', widget: 'object', collapsed: true, required: false, hint: fromInfo, fields: [
+          { name: 'title', label: 'Photo title', widget: 'string', required: false, hint: 'As given where you found it, for example Saida do Olodum.' },
+          { name: 'credit', label: 'Photographer or owner', widget: 'string', required: false },
+          { name: 'source', label: 'Where the photo comes from (link)', widget: 'string', required: false },
+          { name: 'licence', label: 'Licence', widget: 'string', required: false, hint: 'For example CC BY 2.0. Leave empty for your own photos.' },
+          { name: 'licence_link', label: 'Licence link', widget: 'string', required: false },
+        ] },
       ],
-      pattern: /^\{\{< wide-photo ([^\n]*?) >\}\}$/m,
-      fromBlock: (m) => ({ src: attr(m[1], 'src'), alt: attr(m[1], 'alt'), size: attr(m[1], 'size') || 'wide', crop: attr(m[1], 'crop') || 'Smart' }),
+      pattern: /^\{\{< photo ([^\n]*?) >\}\}$/m,
+      fromBlock: (m) => ({
+        ...Object.fromEntries(PHOTO_KEYS.map((k) => [k, attr(m[1], k)])),
+        layout: attr(m[1], 'layout') || 'text',
+        crop: attr(m[1], 'crop') || 'Smart',
+        credit_info: Object.fromEntries(CREDIT_KEYS.map((k) => [k, attr(m[1], k)])),
+      }),
       toBlock: (d) => {
         const q = (v) => String(v || '').replace(/"/g, "'");
-        return `{{< wide-photo src="${q(d.src)}" alt="${q(d.alt)}" crop="${q(d.crop || 'Smart')}" size="${q(d.size || 'wide')}" >}}`;
+        const all = { ...d, ...(d.credit_info || {}) };
+        const keys = [...PHOTO_KEYS, ...CREDIT_KEYS].filter((k) => k === 'src' || k === 'layout' || (all[k] && !(k === 'crop' && all[k] === 'Smart')));
+        return `{{< photo ${keys.map((k) => `${k}="${q(all[k] || (k === 'layout' ? 'text' : ''))}"`).join(' ')} >}}`;
       },
-      toPreview: (d, getAsset) => `<img src="${d.src ? getAsset(d.src) : ''}" alt="${d.alt || ''}" style="width:100%;aspect-ratio:3/1;object-fit:cover">`,
-    });
-
-    // Side photo: sits right of the text on computers, full width on phones (layouts/_shortcodes/side-photo.html).
-    const SIDE_KEYS = ['src', 'alt', 'caption', 'title', 'credit', 'source', 'licence', 'licence_link'];
-    CMS.registerEditorComponent({
-      id: 'side-photo',
-      label: 'Side photo',
-      icon: 'vertical_split',
-      fields: [
-        { name: 'src', label: 'Photo', widget: 'image' },
-        { name: 'alt', label: 'Photo description', widget: 'string', required: false, hint: "What's in the photo, for people using screen readers. Leave empty to use the photo's Alternative Text from Assets." },
-        { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: "Shown under the photo. Links work: [text](https://...). Leave empty to use the photo's Description from Assets." },
-        { name: 'title', label: 'Photo title (for the credit)', widget: 'string', required: false, hint: 'As given where you found it, for example Saida do Olodum.' },
-        { name: 'credit', label: 'Photographer or owner', widget: 'string', required: false, hint: "Leave the credit fields empty to use the photo's info from Assets." },
-        { name: 'source', label: 'Where the photo comes from (link)', widget: 'string', required: false },
-        { name: 'licence', label: 'Licence', widget: 'string', required: false, hint: 'For example CC BY 2.0. Leave empty for your own photos.' },
-        { name: 'licence_link', label: 'Licence link', widget: 'string', required: false },
-      ],
-      pattern: /^\{\{< side-photo ([^\n]*?) >\}\}$/m,
-      fromBlock: (m) => Object.fromEntries(SIDE_KEYS.map((k) => [k, attr(m[1], k) || ''])),
-      toBlock: (d) => {
-        const q = (v) => String(v || '').replace(/"/g, "'");
-        return `{{< side-photo ${SIDE_KEYS.map((k) => `${k}="${q(d[k])}"`).join(' ')} >}}`;
+      toPreview: (d, getAsset) => {
+        const src = d.src ? getAsset(d.src) : '';
+        const style = { side: 'float:right;width:40%;margin:0 0 8px 16px', wide: 'width:100%;aspect-ratio:3/1;object-fit:cover', full: 'width:100%;aspect-ratio:3/1;object-fit:cover' }[d.layout] || 'width:100%';
+        return `<img src="${src}" alt="${d.alt || ''}" style="${style}">`;
       },
-      toPreview: (d, getAsset) => `<img src="${d.src ? getAsset(d.src) : ''}" alt="${d.alt || ''}" style="float:right;width:40%;margin:0 0 8px 16px">`,
     });
 
     // Sources: a small, quiet list at the end of a page (layouts/_shortcodes/sources.html).
