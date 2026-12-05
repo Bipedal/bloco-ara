@@ -5,9 +5,10 @@
   assets/sveltia-media so it can be read here.
   Context: the path as saved by the editor, e.g. "/images/uploads/x.jpg".
   Returns a dict of strings (empty when not set): alt, description, credit (may hold links),
-  title and source (our own extra fields), licence, licence_link.
+  title and source (our own extra fields), licence, licence_link, and focus: the Focal Point
+  as a CSS position like "30% 40%" (the part of the photo to keep in view when it's cropped).
 */ -}}
-{{- $out := dict "alt" "" "description" "" "credit" "" "title" "" "source" "" "licence" "" "licence_link" "" -}}
+{{- $out := dict "alt" "" "description" "" "credit" "" "title" "" "source" "" "licence" "" "licence_link" "" "focus" "" -}}
 {{- if strings.HasPrefix . "/" -}}
   {{- with resources.Get (printf "sveltia-media/static%s.json" .) -}}
     {{- with . | transform.Unmarshal -}}
@@ -22,6 +23,7 @@
         "source" (or (and .fields (index .fields "source")) (and .source .source.url) "")
         "licence" (or (and .license .license.name) "")
         "licence_link" (or (and .license .license.url) "")
+        "focus" (cond (and .focus (isset .focus "x") (isset .focus "y")) (printf "%g%% %g%%" (float .focus.x) (float .focus.y)) "")
       -}}
     {{- end -}}
   {{- end -}}

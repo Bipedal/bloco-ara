@@ -313,3 +313,8 @@ body .pswp__counter { position: absolute; top: 12px; left: 16px; margin: 0; heig
 .pswp .photo-caption a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 .pswp .pswp__button.photo-close:hover { background: var(--gold-hover); }
 .pswp .photo-caption > span { display: block; }
+
+/* Photo cropped to a shape (layouts/partials/photo-block.html sets --shape, --shape-phone, --pos).
+   The browser crops, keeping --pos in view; tapping shows the whole photo. */
+.post-content .photo-cropped img { aspect-ratio: var(--shape); object-fit: cover; object-position: var(--pos, 50% 50%); }
+@media (max-width: 700px) { .post-content .photo-cropped img { aspect-ratio: var(--shape-phone); } }

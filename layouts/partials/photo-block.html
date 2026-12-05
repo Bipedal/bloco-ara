@@ -1,14 +1,16 @@
 {{- /*
   One photo in the page text, drawn by the editor's "Photo" block (layouts/_shortcodes/photo.html)
   and the older Wide photo / Side photo blocks.
-  Context: dict of the block's fields: src, layout, alt, caption, crop, title, credit, source,
+  Context: dict of the block's fields: src, layout, shape, position, alt, caption, title, credit, source,
   licence, licence_link.
   layout:
     "text" (default)  as wide as the text.
     "side"            right of the text, 40% of its width, on computers and tablets; full width on phones.
-    "wide"            as wide as the menu on computers; edge to edge on phones. Cropped 3:1 (2:1 phones).
-    "full"            edge to edge on every screen. Cropped 3:1 (2:1 phones).
-  crop (wide and full only): Smart, Top, Center or Bottom.
+    "wide"            as wide as the menu on computers; edge to edge on phones.
+    "full"            edge to edge on every screen.
+  shape: "" (whole photo; for wide and full 3:1, 2:1 on phones), 1:1, 4:3, 3:2, 16:9, 2:1 or 3:1.
+  position: "" (the photo's Focal Point from Assets, or the middle), top, bottom, left, right, middle.
+  (Older blocks' crop: Top, Center or Bottom works as position; Smart as "".)
   Empty fields are filled from the photo's info in the editor's Assets view
   (layouts/partials/photo-info.html): description from Alternative Text, caption from
   Description, and the credit details.
@@ -32,20 +34,25 @@
 {{- $open := "" -}}
 {{- if $f.width }}{{ $open = printf "<a class=\"photo-open\" href=\"%s\" data-pswp-width=\"%d\" data-pswp-height=\"%d\">" $f.src $f.width $f.height }}{{ end -}}
 {{- $close := cond (ne $open "") "</a>" "" -}}
-{{- if in (slice "wide" "full") $layout -}}
-  {{- $anchor := .crop | default "Smart" -}}
-  {{- $p := partial "banner.html" (dict "path" $src "w" 2 "h" 1 "widths" (slice 720 1440) "anchor" $anchor) -}}
-  {{- $d := partial "banner.html" (dict "path" $src "w" 3 "h" 1 "widths" (cond (eq $layout "full") (slice 1280 1920 2560) (slice 1024 2048)) "anchor" $anchor) -}}
-<figure class="wide-photo wide-photo--{{ $layout }}">{{ $open | safeHTML }}<picture>
-  {{- with $d.srcset }}<source media="(min-width: 701px)" srcset="{{ . }}" sizes="{{ cond (eq $layout "full") "100vw" "min(100vw, 1024px)" }}" width="{{ $d.width }}" height="{{ $d.height }}">{{ end }}
-  <img src="{{ $p.src }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} width="{{ $p.width }}" height="{{ $p.height }}" alt="{{ $alt }}">
-</picture>{{ $close | safeHTML }}
-{{- else -}}
-  {{- $p := partial "photo.html" $src -}}
-  {{- $sizes := cond (eq $layout "side") "(min-width: 601px) 300px, 100vw" "(min-width: 768px) 720px, 100vw" -}}
-<figure class="{{ cond (eq $layout "side") "side-photo" "text-photo" }}">
+{{- /* Shape: crop to a fixed shape in the browser (object-fit), so any part of the photo can be kept
+     in view: the block's Position, or else the photo's Focal Point from Assets, or else the middle.
+     The viewer always shows the whole photo. Shapes wider than 2:1 become 2:1 on phones. */ -}}
+{{- $shape := .shape | default "" -}}{{ if eq $shape "auto" }}{{ $shape = "" }}{{ end -}}
+{{- $shapes := dict "1:1" (slice 1 1) "4:3" (slice 4 3) "3:2" (slice 3 2) "16:9" (slice 16 9) "2:1" (slice 2 1) "3:1" (slice 3 1) -}}
+{{- if and (eq $shape "") (in (slice "wide" "full") $layout) }}{{ $shape = "3:1" }}{{ end -}}
+{{- $positions := dict "top" "50% 0%" "bottom" "50% 100%" "left" "0% 50%" "right" "100% 50%" "middle" "50% 50%" "Top" "50% 0%" "Bottom" "50% 100%" "Center" "50% 50%" -}}
+{{- $pos := index $positions (.position | default .crop | default "") | default $i.focus | default "50% 50%" -}}
+{{- $style := "" -}}
+{{- with index $shapes $shape -}}
+  {{- $w := index . 0 }}{{ $h := index . 1 -}}
+  {{- $phone := cond (gt (div (float $w) $h) 2.0) "2/1" (printf "%d/%d" $w $h) -}}
+  {{- $style = printf "--shape: %d/%d; --shape-phone: %s; --pos: %s" $w $h $phone $pos -}}
+{{- end -}}
+{{- $p := partial "photo.html" $src -}}
+{{- $sizes := index (dict "text" "(min-width: 768px) 720px, 100vw" "side" "(min-width: 601px) 300px, 100vw" "wide" "(min-width: 701px) min(100vw, 1024px), 100vw" "full" "100vw") $layout -}}
+{{- $class := index (dict "text" "text-photo" "side" "side-photo" "wide" "wide-photo wide-photo--wide" "full" "wide-photo wide-photo--full") $layout -}}
+<figure class="{{ $class }}{{ if $style }} photo-cropped{{ end }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
   {{ $open | safeHTML }}<img src="{{ $p.mid }}"{{ with $p.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }}{{ with $p.width }} width="{{ . }}" height="{{ $p.height }}"{{ end }} alt="{{ $alt }}" loading="lazy">{{ $close | safeHTML }}
-{{- end }}
   {{- if or $caption $credit }}
   <figcaption>
     {{- with $caption }}<span class="photo-caption-text">{{ . | markdownify }}</span>{{ end -}}
