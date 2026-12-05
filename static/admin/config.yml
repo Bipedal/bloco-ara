@@ -14,6 +14,19 @@ display_url: https://drum.framedrag.ie
 media_folder: static/images/uploads
 public_folder: /images/uploads
 
+# Photos uploaded through the editor are made smaller in the browser before
+# they're saved: WebP, at most 2560px on the long side (enough for an
+# edge-to-edge photo on a big screen). Hugo then makes the web sizes.
+# Files added to the repository directly are left as they are.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2560
+        height: 2560
+
 collections:
   - name: settings
     label: Site info
