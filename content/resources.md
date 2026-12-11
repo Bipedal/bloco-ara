@@ -6,4 +6,4 @@ player_button: Open the Player
 player_link: https://play.framedrag.ie
 ---
 
-Practise our tunes at home with the Player.
+You can use the player to listen to tunes and print notation.
