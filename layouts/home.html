@@ -13,12 +13,13 @@
   <a class="next-chip" href="{{ $calPage.RelPermalink }}#{{ printf "event-%s-%s" .date (replace .time ":" "") }}">
     {{- /* Invisible copy of the menu's "Calendar" link text: sets the tile's width to match it */}}
     <span class="sizer" aria-hidden="true">{{ $calName }}</span>
-    <span class="lbl">Next</span>
-    <span class="dow">{{ .day }}</span>
+    <span class="lbl">{{ T "next" }}</span>
+    {{- $d := time.AsTime .date }}
+    <span class="dow">{{ $d | time.Format "Mon" }}</span>
     <span class="num">{{ .daynum }}</span>
-    <span class="mon">{{ .month_short }}</span>
+    <span class="mon">{{ $d | time.Format "Jan" }}</span>
     <span class="time">{{ .time }}</span>
-    <span class="visually-hidden">Next session: {{ .day }} {{ .daynum }} {{ .month_short }}, {{ $time }}, {{ $place }}. Details on the calendar.</span>
+    <span class="visually-hidden">{{ T "next_session" (dict "when" ($d | time.Format "Monday 2 January") "time" $time "place" $place) }}</span>
   </a>
   {{- end }}
 </section>

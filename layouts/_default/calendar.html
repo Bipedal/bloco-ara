@@ -8,32 +8,33 @@
     <h1 class="display h page-title">{{ .Title }}</h1>
     {{- with $cal.subscribe_google }}
     <div class="cal-subscribe">
-      <a class="btn btn-gold" id="sub-main" href="{{ . }}">Add to your calendar</a>
+      <a class="btn btn-gold" id="sub-main" href="{{ . }}">{{ T "add_to_calendar" }}</a>
       {{- with $cal.subscribe_ics }}
-      <a class="alt" id="sub-alt" href="{{ . | safeURL }}" data-google="{{ $cal.subscribe_google }}">Other calendar app? Subscribe here</a>
+      <a class="alt" id="sub-alt" href="{{ . | safeURL }}" data-google="{{ $cal.subscribe_google }}">{{ T "other_calendar_app" }}</a>
       {{- end }}
     </div>
     {{- end }}
   </div>
 
-  <div class="view-toggle" role="group" aria-label="View">
-    <button type="button" data-view="list" aria-pressed="true">List</button>
-    <button type="button" data-view="month" aria-pressed="false">Month</button>
+  <div class="view-toggle" role="group" aria-label="{{ T "view" }}">
+    <button type="button" data-view="list" aria-pressed="true">{{ T "list" }}</button>
+    <button type="button" data-view="month" aria-pressed="false">{{ T "month" }}</button>
   </div>
 
   <div class="cal-layout" data-view="list">
     <div class="cal-month">
       {{- range $i, $m := $cal.months }}
-      <section class="month" aria-label="{{ $m.label }}">
+      {{- $label := $m.label }}{{ if ne site.Language.Lang "en" }}{{ $first := time.AsTime (index (index $m.weeks 1) 0).date }}{{ $label = printf "%s %d" (T (printf "month_%d" (int $first.Month))) $first.Year }}{{ end }}
+      <section class="month" aria-label="{{ $label }}">
         <div class="month-head">
-          <h2 class="display h">{{ $m.label }}</h2>
+          <h2 class="display h">{{ $label }}</h2>
           <div class="month-nav">
-            <button type="button" class="round" data-step="-1" aria-label="Previous month">‹</button>
-            <button type="button" class="round" data-step="1" aria-label="Next month">›</button>
+            <button type="button" class="round" data-step="-1" aria-label="{{ T "previous_month" }}">‹</button>
+            <button type="button" class="round" data-step="1" aria-label="{{ T "next_month" }}">›</button>
           </div>
         </div>
         <div class="dows" aria-hidden="true">
-          {{- range slice "Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun" }}<div><span class="long">{{ . }}</span><span class="short">{{ substr . 0 1 }}</span></div>{{ end }}
+          {{- range seq 0 6 }}{{ $w := (time.AsTime "2024-01-01").AddDate 0 0 . | time.Format "Mon" }}<div><span class="long">{{ $w }}</span><span class="short">{{ substr $w 0 1 }}</span></div>{{ end }}
         </div>
         <div class="grid">
           {{- range $week := $m.weeks }}{{ range $d := $week }}
@@ -43,8 +44,8 @@
           {{- with $d.events }}{{ $kinds := apply . "index" "." "kind" }}{{ if in $kinds "performance" }}{{ $cls = $cls | append "has-performance" }}{{ else }}{{ $cls = $cls | append "has-practice" }}{{ end }}{{ end }}
           <div class="{{ delimit $cls " " }}">
             {{- with $d.events }}
-            <a class="n day-open" href="#{{ (index . 0).id }}" data-event="{{ delimit (apply . "index" "." "id") " " }}" aria-label="{{ (time.AsTime $d.date).Format "Monday 2 January" }}: {{ delimit (apply . "index" "." "title") ", " }}">{{ $d.num }}</a>
-            {{- range . }}<a class="chip {{ .kind }} event-open" href="#{{ .id }}" data-event="{{ .id }}">{{ .title }}</a>{{ end }}
+            <a class="n day-open" href="#{{ (index . 0).id }}" data-event="{{ delimit (apply . "index" "." "id") " " }}" aria-label="{{ time.AsTime $d.date | time.Format "Monday 2 January" }}: {{ delimit (apply . "index" "." "title") ", " }}">{{ $d.num }}</a>
+            {{- range . }}<a class="chip {{ .kind }} event-open"{{ if ne site.Language.Lang "en" }} lang="en"{{ end }} href="#{{ .id }}" data-event="{{ .id }}">{{ .title }}</a>{{ end }}
             {{- else }}
             <span class="n">{{ $d.num }}</span>
             {{- end }}
@@ -55,20 +56,21 @@
       {{- end }}
       {{- if $cal.months }}
       <div class="legend">
-        <span><span class="key"></span>Performance</span>
-        <span><span class="key practice"></span>Practice</span>
+        <span><span class="key"></span>{{ T "performance" }}</span>
+        <span><span class="key practice"></span>{{ T "practice" }}</span>
       </div>
       {{- end }}
     </div>
 
     <div class="cal-list">
-      <h2 class="display h">Next up</h2>
+      <h2 class="display h">{{ T "next_up" }}</h2>{{ with T "event_text_note" }}
+      <p class="lang-note">{{ . }}</p>{{ end }}
       {{- with $upcoming }}
       <ul class="events">
         {{- range . }}{{ partial "event.html" (dict "e" . "full" true) }}{{ end }}
       </ul>
       {{- else }}
-      <p class="empty">Nothing scheduled yet. Check back soon.</p>
+      <p class="empty">{{ T "nothing_scheduled" }}</p>
       {{- end }}
     </div>
   </div>
@@ -76,7 +78,7 @@
 
 {{- /* Event details dialog. Without JavaScript the links above just jump to the event in the list. */}}
 <dialog class="event-dialog" aria-labelledby="ed-heading" closedby="any">
-  <div class="ed-bar"><button type="button" class="ed-close">Close</button></div>
+  <div class="ed-bar"><button type="button" class="ed-close">{{ T "close" }}</button></div>
   <div class="ed-body"></div>
 </dialog>
 {{- range $upcoming }}{{ partial "event-details.html" . }}{{ end }}
@@ -89,7 +91,7 @@
   if (main && alt && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
     main.href = alt.href;
     alt.href = alt.dataset.google;
-    alt.textContent = "Use Google Calendar instead";
+    alt.textContent = {{ T "use_google_instead" }};
   }
 })();
 (function () {

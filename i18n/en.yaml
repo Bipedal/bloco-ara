@@ -1,0 +1,24 @@
+# Words used by the site's templates, in English. Ukrainian is in uk.yaml.
+next: Next
+next_session: "Next session: {{ .when }}, {{ .time }}, {{ .place }}. Details on the calendar."
+add_to_calendar: Add to your calendar
+other_calendar_app: Other calendar app? Subscribe here
+use_google_instead: Use Google Calendar instead
+view: View
+list: List
+month: Month
+previous_month: Previous month
+next_month: Next month
+performance: Performance
+practice: Practice
+next_up: Next up
+nothing_scheduled: Nothing scheduled yet. Check back soon.
+close: Close
+time_to: to
+language: Language
+event_text_note: ""
+player: Player
+open_player: Open the Player
+photo: Photo
+photo_by: by
+sources: Sources

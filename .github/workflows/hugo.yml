@@ -63,6 +63,13 @@ jobs:
           curl -fsSL -o static/fonts/archivo-400.woff2 "$base/archivo@latest/latin-400-normal.woff2"
           curl -fsSL -o static/fonts/archivo-500.woff2 "$base/archivo@latest/latin-500-normal.woff2"
           curl -fsSL -o static/fonts/archivo-800.woff2 "$base/archivo@latest/latin-800-normal.woff2"
+          # Rubik for pages in Ukrainian (Archivo has no Cyrillic letters)
+          for w in 400 500 800; do
+            curl -fsSL -o static/fonts/rubik-$w.woff2 "$base/rubik@latest/latin-$w-normal.woff2"
+          done
+          for w in 400 500 700 800; do
+            curl -fsSL -o static/fonts/rubik-cyrillic-$w.woff2 "$base/rubik@latest/cyrillic-$w-normal.woff2"
+          done
 
       - name: Reuse resized photos
         uses: actions/cache@v4

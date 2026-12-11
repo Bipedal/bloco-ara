@@ -36,6 +36,16 @@ media_libraries:
         - { name: title, label: "Photo title (for the credit)", widget: string }
         - { name: source, label: "Where the photo comes from (link)", widget: string }
 
+# Languages. English is the main language. Each page in "Pages" has a Ukrainian
+# version in a file next to it (content/info.uk.md); the English file keeps its
+# name (content/info.md). Open a page and use the language menu at the top right
+# to show both languages side by side.
+i18n:
+  structure: multiple_files
+  locales: [en, uk]
+  default_locale: en
+  omit_default_locale_from_file_path: true
+
 collections:
   - name: settings
     label: Site info
@@ -58,28 +68,32 @@ collections:
 
   - name: pages
     label: Pages
+    i18n: true
     files:
       - name: home
         label: Home page
-        file: content/_index.md
+        file: content/_index.{{locale}}.md
+        i18n: true
         fields:
-          - { name: title, label: Page title, widget: hidden, default: Home }
-          - { name: intro, label: Intro, widget: text, preview: false, hint: The headline at the top of the home page. }
-          - { name: description, label: Short description, widget: string, preview: false, hint: "Shown in the footer, search results and link previews." }
-          - { name: body, label: Main text, widget: markdown, required: false, editor_components: [photo, sources], hint: "Anything you like, shown below the top section. Use headings, lists and links. Add photos with Insert > Photo. Leave empty to hide." }
+          - { name: title, label: Page title, widget: hidden, default: Home, i18n: true }
+          - { name: intro, label: Intro, widget: text, preview: false, hint: The headline at the top of the home page., i18n: true }
+          - { name: description, label: Short description, widget: string, preview: false, hint: "Shown in the footer, search results and link previews.", i18n: true }
+          - { name: body, label: Main text, widget: markdown, required: false, editor_components: [photo, sources], hint: "Anything you like, shown below the top section. Use headings, lists and links. Add photos with Insert > Photo. Leave empty to hide.", i18n: true }
       - name: info
         label: Info
-        file: content/info.md
+        file: content/info.{{locale}}.md
+        i18n: true
         fields:
-          - { name: title, label: Page title, widget: string }
-          - { name: body, label: Page content, widget: markdown, required: false, editor_components: [photo, sources], hint: Add photos with Insert > Photo. }
+          - { name: title, label: Page title, widget: string, i18n: true }
+          - { name: body, label: Page content, widget: markdown, required: false, editor_components: [photo, sources], hint: Add photos with Insert > Photo., i18n: true }
       - name: resources
         label: Resources
-        file: content/resources.md
+        file: content/resources.{{locale}}.md
+        i18n: true
         fields:
-          - { name: title, label: Page title, widget: string }
-          - { name: layout, label: Layout, widget: hidden, default: resources }
-          - { name: player_heading, label: Player heading, widget: string, default: Player }
-          - { name: body, label: Player text, widget: markdown, required: false, hint: "Shown in the white Player box, above the button." }
-          - { name: player_button, label: Player button text, widget: string, default: Open the Player }
-          - { name: player_link, label: Player button link, widget: string, default: "https://play.framedrag.ie", hint: Leave empty to hide the button. }
+          - { name: title, label: Page title, widget: string, i18n: true }
+          - { name: layout, label: Layout, widget: hidden, default: resources, i18n: duplicate }
+          - { name: player_heading, label: Player heading, widget: string, default: Player, i18n: true }
+          - { name: body, label: Player text, widget: markdown, required: false, hint: "Shown in the white Player box, above the button.", i18n: true }
+          - { name: player_button, label: Player button text, widget: string, default: Open the Player, i18n: true }
+          - { name: player_link, label: Player button link, widget: string, default: "https://player.framedrag.ie", hint: Leave empty to hide the button., i18n: duplicate }

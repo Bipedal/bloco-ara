@@ -57,7 +57,7 @@
   {{- if or $caption $credit }}
   <figcaption>
     {{- with $caption }}<span class="photo-caption-text">{{ . | markdownify }}</span>{{ end -}}
-    {{- with $credit }}<span class="photo-credit">Photo: {{ . | safeHTML }}.</span>{{ end -}}
+    {{- with $credit }}<span class="photo-credit">{{ T "photo" }}: {{ . | safeHTML }}.</span>{{ end -}}
   </figcaption>
   {{- end }}
 </figure>

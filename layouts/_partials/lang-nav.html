@@ -1,0 +1,23 @@
+{{- /* Language links: every language by its own name; the current one is plain text.
+   A link goes to the same page in that language, or to that language's home page
+   when the page isn't translated yet. */ -}}
+{{- if hugo.IsMultilingual }}
+{{- $page := . }}
+<nav class="lang-nav" aria-label="{{ T "language" }}">
+  <ul>
+    {{- range site.Languages }}
+    {{- $code := .Lang }}
+    <li>
+      {{- if eq $code site.Language.Lang }}
+      <span aria-current="true" lang="{{ $code }}">{{ .Label }}</span>
+      {{- else }}
+      {{- $url := "" }}
+      {{- range $page.Translations }}{{ if eq .Lang $code }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+      {{- if not $url }}{{ range hugo.Sites }}{{ if eq .Language.Lang $code }}{{ $url = .Home.RelPermalink }}{{ end }}{{ end }}{{ end }}
+      <a href="{{ $url }}" hreflang="{{ $code }}" lang="{{ $code }}" rel="alternate">{{ .Label }}</a>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}
