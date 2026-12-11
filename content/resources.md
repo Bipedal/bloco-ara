@@ -6,4 +6,4 @@ player_button: Open the Player
 player_link: https://player.framedrag.ie
 ---
 
-You can use the player to listen to tunes and print notation.
+The player has synthesized versions of tunes. Each part can be muted individually, and the speed can be adjusted. You can also print out notation!
