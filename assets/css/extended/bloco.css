@@ -119,6 +119,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 32px; max-width: 620px; }
 .card h2 { font-size: 30px; margin-bottom: 12px; }
 .card ul { margin: 0 0 24px; padding-left: 1.2em; }
+.card .prose { margin-bottom: 24px; }
 .card li { margin-bottom: 6px; }
 .card li::marker { color: var(--gold-mark); }
 @media (max-width: 700px) {

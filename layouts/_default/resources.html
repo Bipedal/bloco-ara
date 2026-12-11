@@ -2,14 +2,17 @@
 <div class="wrap section">
   <h1 class="display h page-title">{{ .Title }}</h1>
   {{- with .Params.intro }}<p class="intro">{{ . }}</p>{{ end }}
-  {{- with .Content }}
+  {{- with .Params.player }}
   <div class="card">
-    <h2 class="display h">Coming soon</h2>
-    {{ . }}
-    {{- with site.GetPage "/calendar" }}
-    <a class="btn btn-gold" href="{{ .RelPermalink }}">See the calendar</a>
+    <h2 class="display h">{{ .title | default "Player" }}</h2>
+    {{- with .text }}<div class="prose">{{ . | markdownify }}</div>{{ end }}
+    {{- with .link }}
+    <a class="btn btn-gold" href="{{ . }}">{{ $.Params.player.button | default "Open the player" }}</a>
     {{- end }}
   </div>
+  {{- end }}
+  {{- with .Content }}
+  <div class="prose">{{ . }}</div>
   {{- end }}
 </div>
 {{ end }}

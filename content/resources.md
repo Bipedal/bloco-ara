@@ -1,9 +1,9 @@
 ---
 title: Resources
 layout: resources
-intro: Information and Resources coming soon (as of 2026-11-29).
+player:
+  title: Player
+  text: Practise at home with our tunes. Pick a tune, then choose the groove, a break or any other part, and play along.
+  button: Open the player
+  link: https://play.framedrag.ie
 ---
-
-- Practice tracks with selectable parts
-- Notation
-- Guides and tips
