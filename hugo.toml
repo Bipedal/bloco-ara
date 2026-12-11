@@ -46,6 +46,9 @@ defaultContentLanguage = "en"
       url = "/calendar/"
       weight = 3
   [languages.uk]
+    # Off until the Ukrainian text has been written or checked by a Ukrainian speaker.
+    # The editor can still fill in the Ukrainian pages. Delete this line to publish them.
+    disabled = true
     label = "Українська"
     locale = "uk"
     weight = 2
