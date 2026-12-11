@@ -1,0 +1,38 @@
+# Words used by the site's templates, in Ukrainian.
+# DRAFT for the mockup only: these need checking by a Ukrainian speaker.
+next: Далі
+next_session: "Наступна зустріч: {{ .when }}, {{ .time }}, {{ .place }}. Подробиці в календарі."
+add_to_calendar: Додати до свого календаря
+other_calendar_app: Інший календар? Підпишіться тут
+use_google_instead: Використати Google Календар
+view: Вигляд
+list: Список
+month: Місяць
+previous_month: Попередній місяць
+next_month: Наступний місяць
+performance: Виступ
+practice: Репетиція
+next_up: Найближчі події
+nothing_scheduled: Поки нічого не заплановано. Загляньте пізніше.
+close: Закрити
+time_to: до
+language: Мова
+event_text_note: Назви та описи подій подано англійською.
+player: Плеєр
+open_player: Відкрити плеєр
+# Month names for calendar headings (the date library gives "грудня", which is wrong on its own).
+month_1: Січень
+month_2: Лютий
+month_3: Березень
+month_4: Квітень
+month_5: Травень
+month_6: Червень
+month_7: Липень
+month_8: Серпень
+month_9: Вересень
+month_10: Жовтень
+month_11: Листопад
+month_12: Грудень
+photo: Фото
+photo_by: автор
+sources: Джерела

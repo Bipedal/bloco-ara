@@ -5,21 +5,22 @@
 {{- $id := printf "event-%s-%s" $e.date (replace $e.time ":" "") -}}
 <li class="event {{ $e.kind }}" id="{{ $id }}">
   <div class="event-date" aria-hidden="true">
-    <span class="dow">{{ $e.day }}</span>
+    {{- $d := time.AsTime $e.date }}
+    <span class="dow">{{ $d | time.Format "Mon" }}</span>
     <span class="num">{{ $e.daynum }}</span>
-    <span class="mon">{{ $e.month_short }}</span>
+    <span class="mon">{{ $d | time.Format "Jan" }}</span>
   </div>
   <div class="event-body">
-    <a class="event-title event-open" href="#{{ $id }}" data-event="{{ $id }}">{{ $e.title }}</a>
+    <a class="event-title event-open"{{ if ne site.Language.Lang "en" }} lang="en"{{ end }} href="#{{ $id }}" data-event="{{ $id }}">{{ $e.title }}</a>
     <div class="event-meta">
-      <span class="visually-hidden">{{ $e.day }} {{ $e.daynum }} {{ $e.month_short }}</span>
+      <span class="visually-hidden">{{ $d | time.Format "Monday 2 January" }}</span>
       {{- $bits := slice -}}
       {{- with $e.time }}{{ $bits = $bits | append (cond (ne $e.end_time "") (printf "%s–%s" . $e.end_time) .) }}{{ end -}}
       {{- with or $e.place $e.location }}{{ $bits = $bits | append . }}{{ end -}}
       {{ delimit $bits " · " }}
     </div>
     {{- if .full }}{{ with $e.description }}
-    <p class="event-desc">{{ . | replaceRE "<br\\s*/?>" " " | plainify | htmlUnescape | truncate 140 }}</p>
+    <p class="event-desc"{{ if ne site.Language.Lang "en" }} lang="en"{{ end }}>{{ . | replaceRE "<br\\s*/?>" " " | plainify | htmlUnescape | truncate 140 }}</p>
     {{- end }}{{ end }}
   </div>
 </li>

@@ -23,19 +23,44 @@ disableKinds = ["taxonomy", "term", "rss"]
     target = "assets/sveltia-media"
 
 
-[menus]
-  [[menus.main]]
-    name = "Info"
-    url = "/info/"
+# Languages. English is the main language and keeps its addresses (/info/);
+# Ukrainian pages live under /uk/ (/uk/info/). A page's translation is a file
+# next to it with the language code before .md: content/info.uk.md.
+# Words used by the templates (buttons, labels) are in i18n/en.yaml and i18n/uk.yaml.
+defaultContentLanguage = "en"
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en-IE"
     weight = 1
-  [[menus.main]]
-    name = "Calendar"
-    url = "/calendar/"
-    weight = 3
-  [[menus.main]]
-    name = "Resources"
-    url = "/resources/"
+    [[languages.en.menus.main]]
+      name = "Info"
+      url = "/info/"
+      weight = 1
+    [[languages.en.menus.main]]
+      name = "Resources"
+      url = "/resources/"
+      weight = 2
+    [[languages.en.menus.main]]
+      name = "Calendar"
+      url = "/calendar/"
+      weight = 3
+  [languages.uk]
+    label = "Українська"
+    locale = "uk"
     weight = 2
+    [[languages.uk.menus.main]]
+      name = "Інформація"
+      url = "/info/"
+      weight = 1
+    [[languages.uk.menus.main]]
+      name = "Ресурси"
+      url = "/resources/"
+      weight = 2
+    [[languages.uk.menus.main]]
+      name = "Календар"
+      url = "/calendar/"
+      weight = 3
 
 [params]
   defaultTheme = "light"
