@@ -79,5 +79,7 @@ collections:
         fields:
           - { name: title, label: Page title, widget: string }
           - { name: layout, label: Layout, widget: hidden, default: resources }
-          - { name: intro, label: Intro, widget: text }
-          - { name: body, label: Coming soon list, widget: markdown, hint: Shown in the Coming soon box. Leave empty to hide the box. }
+          - { name: player_heading, label: Player heading, widget: string, default: Player }
+          - { name: body, label: Player text, widget: markdown, required: false, hint: "Shown in the white Player box, above the button." }
+          - { name: player_button, label: Player button text, widget: string, default: Open the Player }
+          - { name: player_link, label: Player button link, widget: string, default: "https://play.framedrag.ie", hint: Leave empty to hide the button. }

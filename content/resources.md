@@ -1,9 +1,9 @@
 ---
 title: Resources
 layout: resources
-intro: Information and Resources coming soon (as of 2026-11-29).
+player_heading: Player
+player_button: Open the Player
+player_link: https://play.framedrag.ie
 ---
 
-- Practice tracks with selectable parts
-- Notation
-- Guides and tips
+Practise our tunes at home with the Player.
