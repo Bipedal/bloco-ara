@@ -20,7 +20,8 @@
       {{ delimit $bits " · " }}
     </div>
     {{- if .full }}{{ with $e.description }}
-    <p class="event-desc"{{ if ne site.Language.Lang "en" }} lang="en"{{ end }}>{{ . | replaceRE "<br\\s*/?>" " " | plainify | htmlUnescape | truncate 140 }}</p>
+    {{- /* Keep lists as lists (same dash list as the dialog); drop links, since the whole card is a link. */}}
+    <div class="event-desc"{{ if ne site.Language.Lang "en" }} lang="en"{{ end }}>{{ . | replaceRE "</?a\\b[^>]*>" "" | safeHTML | truncate 140 }}</div>
     {{- end }}{{ end }}
   </div>
 </li>
