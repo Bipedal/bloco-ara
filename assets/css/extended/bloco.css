@@ -391,3 +391,7 @@ a.chip:hover { text-decoration: underline; }
 
 /* Calendar: a line saying event names stay in English, on pages in other languages */
 .lang-note { color: var(--secondary); font-size: 15px; margin: -4px 0 12px; }
+.event-desc p, .event-desc ul, .event-desc ol { margin: 0; }
+.event-desc p + p, .event-desc p + ul, .event-desc ul + p { margin-top: 4px; }
+.event-desc ul { list-style-type: "–  "; padding-left: 1.3em; }
+.event-desc li::marker { color: var(--secondary); }
