@@ -1,19 +1,5 @@
 {
- "events": [
-  {
-   "title": "Drum Practice",
-   "kind": "practice",
-   "date": "2026-12-16",
-   "day": "Wed",
-   "daynum": 16,
-   "month_short": "Dec",
-   "time": "17:00",
-   "end_time": "20:00",
-   "location": "Creative Places Tipperary Town, Bridge St, Town Lot, Tipperary, E34 XY99, Ireland",
-   "place": "Creative Places Tipperary Town",
-   "description": "<ul><li>Rhythm drills</li><li>How to read charts</li><li>New tune</li><li>Pick new practice day for Jan</li></ul>"
-  }
- ],
+ "events": [],
  "months": [
   {
    "label": "December 2026",
@@ -123,13 +109,7 @@
       "date": "2026-12-16",
       "num": 16,
       "in_month": true,
-      "events": [
-       {
-        "title": "Drum Practice",
-        "kind": "practice",
-        "id": "event-2026-12-16-1700"
-       }
-      ]
+      "events": []
      },
      {
       "date": "2026-12-17",
